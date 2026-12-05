@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>ShimulGraphi — Infinite Painter Brush Injector</title>
+  <meta name="description" content="Infinite Painter ShimulGraphi Brush Injector — Curated Typography & Calligraphy Brush Pack, Compatible App, and 1-Tap Brush Injector Tool." />
+
+  <!-- Google Fonts: Josefin Sans & Hind Siliguri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Josefin+Sans:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Configuration: Fonts, Colors, Animations & Glassmorphism Helpers -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            josefin: ['"Josefin Sans"', '"Hind Siliguri"', 'sans-serif'],
+            siliguri: ['"Hind Siliguri"', '"Josefin Sans"', 'sans-serif'],
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translate3d(0px, 0px, 0px) scale(1)' },
+              '50%': { transform: 'translate3d(18px, -22px, 0px) scale(1.06)' },
+            },
+            floatReverse: {
+              '0%, 100%': { transform: 'translate3d(0px, 0px, 0px) scale(1)' },
+              '50%': { transform: 'translate3d(-20px, 18px, 0px) scale(1.08)' },
+            },
+            fadeSlideUp: {
+              '0%': { opacity: '0', transform: 'translateY(14px) scale(0.99)' },
+              '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+            },
+            shimmer: {
+              '0%': { transform: 'translateX(-120%) skewX(-18deg)' },
+              '100%': { transform: 'translateX(220%) skewX(-18deg)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.65', transform: 'scale(1)' },
+              '50%': { opacity: '1', transform: 'scale(1.04)' },
+            }
+          },
+          animation: {
+            'float-slow': 'floatSlow 11s ease-in-out infinite',
+            'float-reverse': 'floatReverse 14s ease-in-out infinite',
+            'fade-slide': 'fadeSlideUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'shimmer': 'shimmer 2.8s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 3.2s ease-in-out infinite',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="font-siliguri antialiased overflow-x-hidden min-h-screen text-slate-800 dark:text-slate-100 bg-gradient-to-br from-[#eef4ff] via-[#f7ecff] to-[#e7f9f5] dark:from-[#070b18] dark:via-[#11152c] dark:to-[#091822] transition-colors duration-500 selection:bg-indigo-500/25 selection:text-indigo-900 dark:selection:text-indigo-200">
+
+  <!-- Ambient Animated Mesh Gradient Background Orbs -->
+  <div aria-hidden="true" class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div class="absolute -top-24 -left-24 w-80 h-80 sm:w-[28rem] sm:h-[28rem] rounded-full bg-gradient-to-tr from-indigo-400/35 via-violet-300/30 to-sky-300/35 dark:from-indigo-600/25 dark:via-purple-600/20 dark:to-cyan-600/20 blur-3xl animate-float-slow"></div>
+    <div class="absolute top-1/3 -right-24 w-72 h-72 sm:w-[26rem] sm:h-[26rem] rounded-full bg-gradient-to-bl from-fuchsia-300/35 via-rose-200/30 to-amber-200/25 dark:from-fuchsia-600/20 dark:via-indigo-700/20 dark:to-sky-700/15 blur-3xl animate-float-reverse"></div>
+    <div class="absolute -bottom-24 left-1/4 w-80 h-80 sm:w-[30rem] sm:h-[30rem] rounded-full bg-gradient-to-tr from-teal-300/35 via-cyan-200/30 to-indigo-300/30 dark:from-teal-600/20 dark:via-cyan-700/15 dark:to-violet-700/20 blur-3xl animate-float-slow"></div>
+  </div>
+
+  <!-- Toast Notification Container (Replaces alert()) -->
+  <div id="toast-container" class="fixed top-20 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== STICKY GLASSMORPHIC HEADER ==================== -->
+  <header class="sticky top-0 z-40 w-full px-3 sm:px-6 pt-3">
+    <div class="max-w-6xl mx-auto rounded-2xl bg-white/70 dark:bg-slate-900/65 backdrop-blur-2xl border border-white/80 dark:border-slate-700/60 shadow-[0_8px_32px_rgba(79,70,229,0.10)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.45)] px-3.5 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between gap-2 transition-all duration-300">
+
+      <!-- Brand Logo & Stylized Typography -->
+      <button type="button" onclick="switchTab('overview')" class="flex items-center gap-2.5 sm:gap-3 text-left group focus:outline-none">
+        <!-- Custom Calligraphy Nib Vector Emblem -->
+        <div class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-indigo-600 via-violet-600 to-teal-500 p-[1.5px] shadow-md shadow-indigo-500/25 group-hover:scale-105 transition-transform duration-300 shrink-0">
+          <div class="w-full h-full rounded-[10px] bg-white/95 dark:bg-slate-950/90 flex items-center justify-center">
+            <svg class="w-6 h-6 text-indigo-600 dark:text-indigo-400" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M24.8 4.2L27.8 7.2L15.4 19.6L9.8 21.8L12 16.2L24.8 4.2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="currentColor" fill-opacity="0.14"/>
+              <path d="M12.2 16.4L15.6 19.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M9.8 21.8L5 27" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="19.5" cy="12.5" r="1.4" fill="currentColor"/>
+              <path d="M6 10.5C7.8 8.2 10.6 7.5 13 8.6" stroke="url(#nibGrad)" stroke-width="2" stroke-linecap="round"/>
+              <path d="M19 25.5C22.2 26.2 25.4 24.4 26.8 21.5" stroke="url(#nibGrad)" stroke-width="2" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="nibGrad" x1="5" y1="7" x2="27" y2="26" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#6366f1"/>
+                  <stop offset="1" stop-color="#14b8a6"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Typography Brand Title -->
+        <div class="leading-tight">
+          <div class="flex items-center gap-1.5">
+            <span class="font-josefin font-bold text-lg sm:text-2xl tracking-tight bg-gradient-to-r from-indigo-700 via-violet-600 to-teal-600 dark:from-indigo-300 dark:via-violet-300 dark:to-teal-300 bg-clip-text text-transparent">
+              Shimul<span class="font-semibold italic">Graphi</span>
+            </span>
+            <span class="hidden xs:inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-josefin font-bold uppercase tracking-wider bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-400/30">
+              IPSG
+            </span>
+          </div>
+          <p class="font-josefin text-[10px] sm:text-xs font-medium tracking-wider uppercase text-slate-500 dark:text-slate-400 truncate max-w-[165px] sm:max-w-none" data-i18n="header_subtitle">
+            Infinite Painter Brush Injector
+          </p>
+        </div>
+      </button>
+
+      <!-- Header Right Controls: Language Toggle & Theme Toggle -->
+      <div class="flex items-center gap-2">
+        <!-- Language Toggle Pill -->
+        <button
+          id="lang-toggle"
+          type="button"
+          onclick="toggleLanguage()"
+          aria-label="Toggle Language"
+          class="h-10 px-3 sm:px-3.5 rounded-xl bg-white/80 dark:bg-slate-800/80 hover:bg-indigo-50 dark:hover:bg-slate-700/80 border border-indigo-200/80 dark:border-slate-600/70 shadow-sm flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 active:scale-95 transition-all duration-200"
+        >
+          <!-- Globe Vector Icon -->
+          <svg class="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M2 12h20"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          <span id="lang-label" class="font-josefin tracking-wide">EN</span>
+        </button>
+
+        <!-- Light / Dark Theme Toggle Button -->
+        <button
+          id="theme-toggle"
+          type="button"
+          onclick="toggleTheme()"
+          aria-label="Toggle Light or Dark Mode"
+          class="w-10 h-10 rounded-xl bg-white/80 dark:bg-slate-800/80 hover:bg-amber-50 dark:hover:bg-slate-700/80 border border-indigo-200/80 dark:border-slate-600/70 shadow-sm flex items-center justify-center text-slate-700 dark:text-amber-300 active:scale-95 transition-all duration-200"
+        >
+          <!-- Moon Icon (Shown in Light Mode) -->
+          <svg id="icon-moon" class="w-5 h-5 text-indigo-700 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <!-- Sun Icon (Shown in Dark Mode) -->
+          <svg id="icon-sun" class="w-5 h-5 text-amber-300 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== DESKTOP / TABLET TOP TAB BAR ==================== -->
+  <nav aria-label="Main Tabs" class="hidden md:block sticky top-[76px] z-30 px-6 pt-3">
+    <div class="max-w-4xl mx-auto rounded-2xl bg-white/60 dark:bg-slate-900/55 backdrop-blur-xl border border-white/75 dark:border-slate-700/55 shadow-sm p-1.5 flex items-center justify-between gap-1.5">
+      <button type="button" data-tab-btn="overview" onclick="switchTab('overview')" class="tab-btn flex-1 py-2.5 px-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-all duration-300">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span data-i18n="tab_overview">ওভারভিউ</span>
+      </button>
+      <button type="button" data-tab-btn="downloads" onclick="switchTab('downloads')" class="tab-btn flex-1 py-2.5 px-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-all duration-300">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span data-i18n="tab_downloads">ডাউনলোড হাব</span>
+      </button>
+      <button type="button" data-tab-btn="engine" onclick="switchTab('engine')" class="tab-btn flex-1 py-2.5 px-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-all duration-300">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+        <span data-i18n="tab_engine">ব্রাশ ও টাইপোগ্রাফি</span>
+      </button>
+      <button type="button" data-tab-btn="guide" onclick="switchTab('guide')" class="tab-btn flex-1 py-2.5 px-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-all duration-300">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span data-i18n="tab_guide">ইঞ্জেকশন গাইড</span>
+      </button>
+      <button type="button" data-tab-btn="notice" onclick="switchTab('notice')" class="tab-btn flex-1 py-2.5 px-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-all duration-300">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span data-i18n="tab_notice">সতর্কতা</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="max-w-6xl mx-auto px-3.5 sm:px-6 pt-5 sm:pt-7 pb-28 md:pb-14">
+
+    <!-- =========================================================
+         TAB 1: OVERVIEW / HOME
+         ========================================================= -->
+    <section id="panel-overview" class="tab-panel animate-fade-slide space-y-6">
+
+      <!-- Glassmorphic Hero Card -->
+      <div class="relative overflow-hidden rounded-3xl bg-white/65 dark:bg-slate-900/60 backdrop-blur-2xl border border-white/85 dark:border-slate-700/60 shadow-[0_20px_50px_rgba(79,70,229,0.12)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.45)] p-5 sm:p-8 lg:p-10">
+        <!-- Decorative Corner Glow -->
+        <div aria-hidden="true" class="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-gradient-to-br from-indigo-400/25 via-fuchsia-400/20 to-teal-300/25 blur-2xl pointer-events-none"></div>
+
+        <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+          <!-- Left Text Column -->
+          <div class="lg:col-span-7 space-y-4 sm:space-y-5">
+            <!-- Status Pill -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50/90 dark:bg-indigo-950/70 border border-indigo-200/80 dark:border-indigo-700/60 text-xs sm:text-sm font-semibold text-indigo-700 dark:text-indigo-300">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span data-i18n="hero_badge">স্ট্যাবল রিলিজ • ShimulGraphi অফিসিয়াল ব্রাশ ইঞ্জেক্টর</span>
+            </div>
+
+            <!-- Main Display Title -->
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight text-slate-900 dark:text-white">
+              <span class="font-josefin bg-gradient-to-r from-indigo-600 via-violet-600 to-teal-500 dark:from-indigo-300 dark:via-violet-300 dark:to-teal-300 bg-clip-text text-transparent">
+                Infinite Painter
+              </span>
+              <br />
+              <span data-i18n="hero_title_line2">টাইপোগ্রাফি ও ক্যালিগ্রাফি ব্রাশ ইঞ্জেক্টর</span>
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="text-sm sm:text-base lg:text-lg leading-relaxed text-slate-600 dark:text-slate-300" data-i18n="hero_desc">
+              মোবাইল ফোনে প্রফেশনাল বাংলা, আরবি ও ইংরেজি টাইপোগ্রাফি এবং ক্যালিগ্রাফি ডিজাইনের জন্য Infinite Painter-এর সম্পূর্ণ কিউরেটেড ব্রাশ প্যাক ও ১-ট্যাপ ব্রাশ ইঞ্জেক্টর সলিউশন — <strong>ShimulGraphi</strong>-এর গভীর এনালাইসিস ও স্ট্যাবল কনফিগারেশনে সাজানো।
+            </p>
+
+            <!-- Primary Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-3 pt-1">
+              <button type="button" onclick="switchTab('downloads')" class="relative overflow-hidden group px-6 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-teal-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-indigo-500/30 hover:shadow-xl hover:shadow-indigo-500/40 active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2.5">
+                <span aria-hidden="true" class="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/25 to-transparent animate-shimmer"></span>
+                <svg class="w-5 h-5 relative z-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span class="relative z-10" data-i18n="hero_cta_download">ফাইলগুলো ডাউনলোড করুন</span>
+              </button>
+
+              <button type="button" onclick="switchTab('engine')" class="px-5 py-3.5 rounded-2xl bg-white/80 dark:bg-slate-800/75 hover:bg-white dark:hover:bg-slate-800 border border-indigo-200/80 dark:border-slate-600/70 text-slate-800 dark:text-slate-100 font-semibold text-sm sm:text-base shadow-sm active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2">
+                <svg class="w-5 h-5 text-indigo-600 dark:text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+                <span data-i18n="hero_cta_test">লাইভ ব্রাশ টেস্ট করুন</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Visual Showcase Card (3-Package Ecosystem Diagram) -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-gradient-to-br from-white/85 via-indigo-50/70 to-teal-50/70 dark:from-slate-800/80 dark:via-indigo-950/50 dark:to-slate-900/80 border border-white/90 dark:border-slate-700/70 p-4 sm:p-5 shadow-inner space-y-3.5">
+              <div class="flex items-center justify-between">
+                <span class="font-josefin text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-300" data-i18n="eco_label">IPSG 3-IN-1 ECOSYSTEM</span>
+                <span class="px-2 py-0.5 rounded-lg text-[11px] font-josefin font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-400/30">Android Ready</span>
+              </div>
+
+              <!-- Ecosystem Item 1 -->
+              <div onclick="switchTab('downloads')" class="cursor-pointer p-3 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-indigo-100 dark:border-slate-700/70 flex items-center gap-3 hover:border-indigo-400/70 transition-colors">
+                <div class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <p class="font-josefin font-bold text-sm text-slate-900 dark:text-white truncate">Infinite Painter — IPSG.apk</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 truncate" data-i18n="eco_item1">কম্প্যাটিবল টাইপোগ্রাফি এডিশন অ্যাপ</p>
+                </div>
+                <span class="text-[11px] font-josefin font-bold px-2 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300">APK</span>
+              </div>
+
+              <!-- Ecosystem Item 2 -->
+              <div onclick="switchTab('downloads')" class="cursor-pointer p-3 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-violet-100 dark:border-slate-700/70 flex items-center gap-3 hover:border-violet-400/70 transition-colors">
+                <div class="w-10 h-10 rounded-xl bg-violet-500/15 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <p class="font-josefin font-bold text-sm text-slate-900 dark:text-white truncate">Infinite-Painter-Brush-SG.zip</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 truncate" data-i18n="eco_item2">কিউরেটেড ক্যালিগ্রাফি ও আর্ট ব্রাশ আর্কাইভ</p>
+                </div>
+                <span class="text-[11px] font-josefin font-bold px-2 py-1 rounded-lg bg-violet-100 dark:bg-violet-900/60 text-violet-700 dark:text-violet-300">ZIP</span>
+              </div>
+
+              <!-- Ecosystem Item 3 -->
+              <div onclick="switchTab('downloads')" class="cursor-pointer p-3 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-teal-100 dark:border-slate-700/70 flex items-center gap-3 hover:border-teal-400/70 transition-colors">
+                <div class="w-10 h-10 rounded-xl bg-teal-500/15 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <p class="font-josefin font-bold text-sm text-slate-900 dark:text-white truncate">IPSG.Brush.Injector.apk</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 truncate" data-i18n="eco_item3">অটোমেটেড ১-ট্যাপ ব্রাশ ইঞ্জেক্টর টুল</p>
+                </div>
+                <span class="text-[11px] font-josefin font-bold px-2 py-1 rounded-lg bg-teal-100 dark:bg-teal-900/60 text-teal-700 dark:text-teal-300">TOOL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Metrics / Capability Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="rounded-2xl bg-white/60 dark:bg-slate-900/55 backdrop-blur-xl border border-white/80 dark:border-slate-700/60 p-4 shadow-sm hover:-translate-y-0.5 transition-transform">
+          <div class="w-9 h-9 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-2.5">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+          </div>
+          <p class="font-josefin font-bold text-xl sm:text-2xl text-slate-900 dark:text-white">100+</p>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300" data-i18n="stat_settings">কাস্টমাইজেবল ব্রাশ সেটিংস</p>
+        </div>
+
+        <div class="rounded-2xl bg-white/60 dark:bg-slate-900/55 backdrop-blur-xl border border-white/80 dark:border-slate-700/60 p-4 shadow-sm hover:-translate-y-0.5 transition-transform">
+          <div class="w-9 h-9 rounded-xl bg-violet-500/15 text-violet-600 dark:text-violet-400 flex items-center justify-center mb-2.5">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <p class="font-josefin font-bold text-xl sm:text-2xl text-slate-900 dark:text-white">1-Tap</p>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300" data-i18n="stat_inject">দ্রুত ব্রাশ ইঞ্জেকশন প্রসেস</p>
+        </div>
+
+        <div class="rounded-2xl bg-white/60 dark:bg-slate-900/55 backdrop-blur-xl border border-white/80 dark:border-slate-700/60 p-4 shadow-sm hover:-translate-y-0.5 transition-transform">
+          <div class="w-9 h-9 rounded-xl bg-teal-500/15 text-teal-600 dark:text-teal-400 flex items-center justify-center mb-2.5">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <p class="font-josefin font-bold text-xl sm:text-2xl text-slate-900 dark:text-white">64-Bit</p>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300" data-i18n="stat_color">ডিপ কালার ও PSD লেয়ার সাপোর্ট</p>
+        </div>
+
+        <div class="rounded-2xl bg-white/60 dark:bg-slate-900/55 backdrop-blur-xl border border-white/80 dark:border-slate-700/60 p-4 shadow-sm hover:-translate-y-0.5 transition-transform">
+          <div class="w-9 h-9 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-2.5">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+          </div>
+          <p class="font-josefin font-bold text-xl sm:text-2xl text-slate-900 dark:text-white">PRBR / ZIP</p>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300" data-i18n="stat_typo">টাইপোগ্রাফি ও ক্যালিগ্রাফি রেডি</p>
+        </div>
+      </div>
+
+      <!-- Why ShimulGraphi IPSG Section -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="rounded-2xl bg-white/60 dark:bg-slate-900/55 backdrop-blur-xl border border-white/80 dark:border-slate-700/60 p-5 space-y-2.5">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-500 text-white flex items-center justify-center shadow-md shadow-indigo-500/20">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
+          </div>
+          <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white" data-i18n="why_1_title">ক্যালিগ্রাফি ও টাইপোগ্রাফির জন্য অপ্টিমাইজড</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="why_1_desc">
+            বাংলা, আরবি ও ইংরেজি লেটারিংয়ের স্ট্রোক অ্যাঙ্গেল, নিব টেপারিং এবং স্মুথ Lazy Guide ব্যবহারের জন্য বাছাইকৃত প্রিমিয়াম ব্রাশগুলো একত্রিত করা হয়েছে।
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-white/60 dark:bg-slate-900/55 backdrop-blur-xl border border-white/80 dark:border-slate-700/60 p-5 space-y-2.5">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 to-emerald-500 text-white flex items-center justify-center shadow-md shadow-teal-500/20">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </div>
+          <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white" data-i18n="why_2_title">গভীর এনালাইসিস ও স্ট্যাবল পারফরম্যান্স</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="why_2_desc">
+            ম্যানুয়াল ফাইল কপি-পেস্ট ও ক্র্যাশ সমস্যা এড়াতে প্রতিটি ব্রাশ ফরম্যাট পর্যবেক্ষণ করে IPSG Injector-এর সাথে পারফেক্ট সামঞ্জস্য রাখা হয়েছে।
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-white/60 dark:bg-slate-900/55 backdrop-blur-xl border border-white/80 dark:border-slate-700/60 p-5 space-y-2.5">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-fuchsia-500 to-rose-500 text-white flex items-center justify-center shadow-md shadow-fuchsia-500/20">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+          </div>
+          <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white" data-i18n="why_3_title">এক ক্লিকেই সম্পূর্ণ ওয়ার্কফ্লো</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="why_3_desc">
+            আলাদা আলাদা `.prbr` বা `.przp` ফাইল খুঁজতে হবে না। শুধুমাত্র অ্যাপ, ব্রাশ জিপ ও ইঞ্জেক্টর ডাউনলোড করে কয়েক সেকেন্ডেই সব ব্রাশ রেডি করুন।
+          </p>
+        </div>
+      </div>
+
+      <!-- Compact Source Transparency Alert Bar -->
+      <div class="rounded-2xl bg-amber-50/80 dark:bg-amber-950/35 backdrop-blur-xl border border-amber-300/70 dark:border-amber-600/45 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm sm:text-base text-amber-900 dark:text-amber-200" data-i18n="mini_warn_title">গুরুত্বপূর্ণ সতর্কতা ও সোর্স তথ্য</h4>
+            <p class="text-xs sm:text-sm text-amber-800/90 dark:text-amber-200/80 leading-relaxed" data-i18n="mini_warn_desc">
+              এই প্যাকের ব্রাশগুলো বিভিন্ন অনলাইন ও কমিউনিটি সোর্স থেকে সংগ্রহ করে ShimulGraphi দ্বারা যাচাই ও একত্রিত করা হয়েছে। বিস্তারিত জানতে সতর্কতা ট্যাব দেখুন।
+            </p>
+          </div>
+        </div>
+        <button type="button" onclick="switchTab('notice')" class="shrink-0 px-4 py-2 rounded-xl bg-amber-600/15 hover:bg-amber-600/25 text-amber-900 dark:text-amber-200 font-semibold text-xs sm:text-sm border border-amber-400/50 transition-colors">
+          <span data-i18n="mini_warn_btn">বিস্তারিত পড়ুন →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2: DOWNLOAD HUB (ALL 3 OFFICIAL LINKS)
+         ========================================================= -->
+    <section id="panel-downloads" class="tab-panel hidden animate-fade-slide space-y-6">
+
+      <!-- Section Intro Header -->
+      <div class="rounded-3xl bg-white/65 dark:bg-slate-900/60 backdrop-blur-2xl border border-white/85 dark:border-slate-700/60 p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-xs font-josefin font-bold uppercase tracking-wider">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span data-i18n="dl_badge">GitHub Direct Releases • Verified Links</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white" data-i18n="dl_title">
+            অফিশিয়াল ডাউনলোড হাব
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300" data-i18n="dl_subtitle">
+            সঠিকভাবে ব্রাশ ইঞ্জেক্ট করার জন্য নিচের ৩টি ফাইলই ধারাবাহিকভাবে ডাউনলোড করুন।
+          </p>
+        </div>
+
+        <!-- Download Progress Tracker Pill -->
+        <div class="rounded-2xl bg-white/80 dark:bg-slate-800/80 border border-indigo-200/70 dark:border-slate-700 px-4 py-3 flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-teal-500 text-white flex items-center justify-center font-josefin font-bold text-sm" id="dl-counter-badge">0/3</div>
+          <div>
+            <p class="text-xs font-semibold text-slate-800 dark:text-slate-200" data-i18n="dl_tracker_title">ডাউনলোড চেকলিস্ট</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400" id="dl-tracker-status" data-i18n="dl_tracker_sub">সব ৩টি ফাইল সংগ্রহ করুন</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Premium Download Cards Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+        <!-- CARD 1: Infinite Painter App -->
+        <article class="group relative rounded-3xl bg-white/70 dark:bg-slate-900/65 backdrop-blur-2xl border border-white/85 dark:border-slate-700/65 p-5 sm:p-6 shadow-[0_14px_38px_rgba(79,70,229,0.10)] dark:shadow-[0_14px_38px_rgba(0,0,0,0.4)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <!-- Top Row: Step & Format -->
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-josefin font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-400/30" data-i18n="dl_step_1">ধাপ ০১ • মূল অ্যাপ</span>
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-josefin font-bold bg-slate-900/5 dark:bg-white/10 text-slate-700 dark:text-slate-200">.APK</span>
+            </div>
+
+            <!-- Icon & Title -->
+            <div class="flex items-center gap-3.5 mb-3.5">
+              <div class="w-13 h-13 p-3 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-500 text-white shadow-lg shadow-indigo-500/30 shrink-0">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+              </div>
+              <div>
+                <h3 class="font-josefin font-bold text-lg sm:text-xl text-slate-900 dark:text-white leading-tight">Infinite Painter App</h3>
+                <p class="font-josefin text-xs text-indigo-600 dark:text-indigo-400 font-semibold mt-0.5">Infinite.Painter.-.IPSG.apk</p>
+              </div>
+            </div>
+
+            <!-- Description -->
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4" data-i18n="dl_card1_desc">
+              IPSG ব্রাশ ইঞ্জেক্টরের সাথে ১০০% সামঞ্জস্যপূর্ণ Infinite Painter অ্যাপ এডিশন। টাইপোগ্রাফি, লেয়ার মাস্ক, ক্যালিগ্রাফি গ্রিড ও স্মুথ স্ট্রোকের জন্য স্ট্যাবল বিল্ড।
+            </p>
+
+            <!-- Feature Specs -->
+            <ul class="space-y-2 mb-6 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="dl_c1_f1">IPSG ইঞ্জেক্টর ফুল কম্প্যাটিবিলিটি</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="dl_c1_f2">কাস্টম ফন্ট ও এডিটেবল টেক্সট টুল</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="dl_c1_f3">ল্যাগ-মুক্ত ৬৪-বিট কালার ও লেয়ার ইঞ্জিন</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="space-y-2.5 pt-2 border-t border-slate-200/70 dark:border-slate-700/60">
+            <a
+              href="https://github.com/ApkNebulix/Infinite-Painter-ShimulGraphi/releases/download/BrushInjector/Infinite.Painter.-.IPSG.apk"
+              download
+              target="_blank"
+              rel="noopener noreferrer"
+              onclick="trackDownload('app', 'Infinite Painter App (IPSG.apk)')"
+              class="relative overflow-hidden w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-indigo-500/25 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+            >
+              <span aria-hidden="true" class="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/25 to-transparent animate-shimmer"></span>
+              <svg class="w-5 h-5 relative z-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span class="relative z-10" data-i18n="btn_download_app">অ্যাপ ডাউনলোড করুন</span>
+            </a>
+
+            <button
+              type="button"
+              onclick="copyDownloadLink('https://github.com/ApkNebulix/Infinite-Painter-ShimulGraphi/releases/download/BrushInjector/Infinite.Painter.-.IPSG.apk')"
+              class="w-full py-2.5 px-3 rounded-xl bg-slate-100/85 dark:bg-slate-800/80 hover:bg-indigo-50 dark:hover:bg-slate-700/80 text-slate-700 dark:text-slate-200 font-medium text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span data-i18n="btn_copy_link">ডাইরেক্ট লিংক কপি করুন</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- CARD 2: Infinite Painter Brush Zip -->
+        <article class="group relative rounded-3xl bg-white/70 dark:bg-slate-900/65 backdrop-blur-2xl border border-white/85 dark:border-slate-700/65 p-5 sm:p-6 shadow-[0_14px_38px_rgba(124,58,237,0.12)] dark:shadow-[0_14px_38px_rgba(0,0,0,0.4)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <!-- Top Row: Step & Format -->
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-josefin font-bold bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-400/30" data-i18n="dl_step_2">ধাপ ০২ • ব্রাশ প্যাক</span>
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-josefin font-bold bg-slate-900/5 dark:bg-white/10 text-slate-700 dark:text-slate-200">.ZIP</span>
+            </div>
+
+            <!-- Icon & Title -->
+            <div class="flex items-center gap-3.5 mb-3.5">
+              <div class="w-13 h-13 p-3 rounded-2xl bg-gradient-to-br from-violet-600 to-fuchsia-600 text-white shadow-lg shadow-violet-500/30 shrink-0">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              </div>
+              <div>
+                <h3 class="font-josefin font-bold text-lg sm:text-xl text-slate-900 dark:text-white leading-tight">Infinite Painter Brush Zip</h3>
+                <p class="font-josefin text-xs text-violet-600 dark:text-violet-400 font-semibold mt-0.5">Infinite-Painter-Brush-SG.zip</p>
+              </div>
+            </div>
+
+            <!-- Description -->
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4" data-i18n="dl_card2_desc">
+              বিভিন্ন সোর্স থেকে বাছাইকৃত ও কিউরেটেড ক্যালিগ্রাফি, বাংলা টাইপোগ্রাফি, আরবি খাত, মনোলাইন ও আর্টিস্টিক ব্রাশের সম্পূর্ণ জিপ আর্কাইভ।
+            </p>
+
+            <!-- Feature Specs -->
+            <ul class="space-y-2 mb-6 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="dl_c2_f1">ক্যালিগ্রাফি, ফ্ল্যাট নিব ও ব্রাশ পেন কালেকশন</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="dl_c2_f2">আনজিপ না করেই ইঞ্জেক্টর দিয়ে সরাসরি লোড</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="dl_c2_f3">ক্যাটাগরি অনুযায়ী সুন্দর ফোল্ডার স্ট্রাকচার</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="space-y-2.5 pt-2 border-t border-slate-200/70 dark:border-slate-700/60">
+            <a
+              href="https://github.com/ApkNebulix/Infinite-Painter-ShimulGraphi/releases/download/BrushInjector/Infinite-Painter-Brush-SG.zip"
+              download
+              target="_blank"
+              rel="noopener noreferrer"
+              onclick="trackDownload('zip', 'Infinite Painter Brush Zip (SG.zip)')"
+              class="relative overflow-hidden w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-violet-500/25 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+            >
+              <span aria-hidden="true" class="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/25 to-transparent animate-shimmer"></span>
+              <svg class="w-5 h-5 relative z-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span class="relative z-10" data-i18n="btn_download_zip">ব্রাশ জিপ ডাউনলোড করুন</span>
+            </a>
+
+            <button
+              type="button"
+              onclick="copyDownloadLink('https://github.com/ApkNebulix/Infinite-Painter-ShimulGraphi/releases/download/BrushInjector/Infinite-Painter-Brush-SG.zip')"
+              class="w-full py-2.5 px-3 rounded-xl bg-slate-100/85 dark:bg-slate-800/80 hover:bg-violet-50 dark:hover:bg-slate-700/80 text-slate-700 dark:text-slate-200 font-medium text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span data-i18n="btn_copy_link">ডাইরেক্ট লিংক কপি করুন</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- CARD 3: Infinite Painter Brush Injector -->
+        <article class="group relative rounded-3xl bg-white/70 dark:bg-slate-900/65 backdrop-blur-2xl border border-white/85 dark:border-slate-700/65 p-5 sm:p-6 shadow-[0_14px_38px_rgba(20,184,166,0.12)] dark:shadow-[0_14px_38px_rgba(0,0,0,0.4)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <!-- Top Row: Step & Format -->
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-josefin font-bold bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-400/30" data-i18n="dl_step_3">ধাপ ০৩ • ইঞ্জেক্টর টুল</span>
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-josefin font-bold bg-slate-900/5 dark:bg-white/10 text-slate-700 dark:text-slate-200">.APK</span>
+            </div>
+
+            <!-- Icon & Title -->
+            <div class="flex items-center gap-3.5 mb-3.5">
+              <div class="w-13 h-13 p-3 rounded-2xl bg-gradient-to-br from-teal-500 to-emerald-600 text-white shadow-lg shadow-teal-500/30 shrink-0">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              </div>
+              <div>
+                <h3 class="font-josefin font-bold text-lg sm:text-xl text-slate-900 dark:text-white leading-tight">Brush Injector Tool</h3>
+                <p class="font-josefin text-xs text-teal-600 dark:text-teal-400 font-semibold mt-0.5">IPSG.Brush.Injector.apk</p>
+              </div>
+            </div>
+
+            <!-- Description -->
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4" data-i18n="dl_card3_desc">
+              ShimulGraphi-এর ডেভেলপকৃত স্মার্ট ব্রাশ ইঞ্জেক্টর অ্যাপ। ডাউনলোড করা ব্রাশ জিপ ফাইল সিলেক্ট করে এক ট্যাপেই Infinite Painter-এ সেটআপ করে ফেলুন।
+            </p>
+
+            <!-- Feature Specs -->
+            <ul class="space-y-2 mb-6 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="dl_c3_f1">কোনো রুট (Root) ছাড়াই সম্পূর্ণ নিরাপদ ইঞ্জেকশন</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="dl_c3_f2">অটো-ডিরেক্টরি ডিটেকশন ও ব্যাচ ইমপোর্ট</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="dl_c3_f3">হালকা, দ্রুত ও ক্লিন ইউজার ইন্টারফেস</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="space-y-2.5 pt-2 border-t border-slate-200/70 dark:border-slate-700/60">
+            <a
+              href="https://github.com/ApkNebulix/Infinite-Painter-ShimulGraphi/releases/download/BrushInjector/IPSG.Brush.Injector.apk"
+              download
+              target="_blank"
+              rel="noopener noreferrer"
+              onclick="trackDownload('injector', 'IPSG Brush Injector (.apk)')"
+              class="relative overflow-hidden w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-teal-500 to-emerald-600 hover:from-teal-400 hover:to-emerald-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-teal-500/25 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+            >
+              <span aria-hidden="true" class="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/25 to-transparent animate-shimmer"></span>
+              <svg class="w-5 h-5 relative z-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span class="relative z-10" data-i18n="btn_download_injector">ইঞ্জেক্টর ডাউনলোড করুন</span>
+            </a>
+
+            <button
+              type="button"
+              onclick="copyDownloadLink('https://github.com/ApkNebulix/Infinite-Painter-ShimulGraphi/releases/download/BrushInjector/IPSG.Brush.Injector.apk')"
+              class="w-full py-2.5 px-3 rounded-xl bg-slate-100/85 dark:bg-slate-800/80 hover:bg-teal-50 dark:hover:bg-slate-700/80 text-slate-700 dark:text-slate-200 font-medium text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span data-i18n="btn_copy_link">ডাইরেক্ট লিংক কপি করুন</span>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Post-Download Next Step CTA -->
+      <div class="rounded-2xl bg-indigo-50/75 dark:bg-indigo-950/40 backdrop-blur-xl border border-indigo-200/70 dark:border-indigo-700/50 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-600/15 text-indigo-700 dark:text-indigo-300 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200" data-i18n="dl_next_hint">
+            তিনটি ফাইল ডাউনলোড হয়ে গেছে? এখন সহজ ধাপে ধাপে ইঞ্জেকশন গাইড অনুসরণ করুন।
+          </p>
+        </div>
+        <button type="button" onclick="switchTab('guide')" class="shrink-0 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+          <span data-i18n="dl_goto_guide">ইঞ্জেকশন গাইড দেখুন →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 3: BRUSH ENGINE & TYPOGRAPHY DEEP DIVE + LIVE CANVAS
+         ========================================================= -->
+    <section id="panel-engine" class="tab-panel hidden animate-fade-slide space-y-6">
+
+      <!-- Deep Dive Intro -->
+      <div class="rounded-3xl bg-white/65 dark:bg-slate-900/60 backdrop-blur-2xl border border-white/85 dark:border-slate-700/60 p-5 sm:p-7 space-y-2 shadow-sm">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-500/15 text-violet-700 dark:text-violet-300 text-xs font-josefin font-bold uppercase tracking-wider">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+          <span data-i18n="eng_badge">Infinite Painter Deep Analysis</span>
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white" data-i18n="eng_title">
+          টাইপোগ্রাফি ও ক্যালিগ্রাফির নাড়িভুঁড়ি
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="eng_subtitle">
+          কেন Infinite Painter মোবাইল টাইপোগ্রাফি এবং ক্যালিগ্রাফি ডিজাইনারদের প্রথম পছন্দ? এর নিজস্ব ব্রাশ ইঞ্জিন, স্ট্রোক স্ট্যাবিলাইজেশন এবং প্রফেশনাল টুলগুলো জেনে নিন।
+        </p>
+      </div>
+
+      <!-- Interactive Calligraphy & Typography Brush Tester Canvas -->
+      <div class="rounded-3xl bg-white/70 dark:bg-slate-900/65 backdrop-blur-2xl border border-white/85 dark:border-slate-700/65 p-4 sm:p-6 shadow-md space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white flex items-center gap-2">
+              <svg class="w-5 h-5 text-indigo-600 dark:text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+              <span data-i18n="canvas_title">ইন্টার‍্যাক্টিভ ক্যালিগ্রাফি নিব প্রিভিউ</span>
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400" data-i18n="canvas_sub">
+              আঙুল বা মাউস দিয়ে নিচের প্যাডে বাংলা, আরবি বা ইংরেজি স্ট্রোক এঁকে ব্রাশের আচরণ পরীক্ষা করুন।
+            </p>
+          </div>
+
+          <!-- Canvas Brush Presets -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="setBrushPreset('calligraphy')" data-brush-btn="calligraphy" class="brush-preset-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all">
+              <span data-i18n="brush_flat">ফ্ল্যাট নিব (40°)</span>
+            </button>
+            <button type="button" onclick="setBrushPreset('monoline')" data-brush-btn="monoline" class="brush-preset-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all">
+              <span data-i18n="brush_mono">মনোলাইন</span>
+            </button>
+            <button type="button" onclick="setBrushPreset('taper')" data-brush-btn="taper" class="brush-preset-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all">
+              <span data-i18n="brush_taper">সফট টেপার</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Responsive Drawing Pad -->
+        <div id="canvas-wrapper" class="relative w-full h-56 sm:h-64 rounded-2xl overflow-hidden bg-gradient-to-br from-slate-50 to-indigo-50/50 dark:from-slate-950 dark:to-slate-900 border-2 border-dashed border-indigo-200 dark:border-slate-700 touch-none">
+          <!-- Subtle Calligraphy Baseline Guides -->
+          <div aria-hidden="true" class="absolute inset-0 pointer-events-none flex flex-col justify-evenly px-4 opacity-40">
+            <div class="w-full border-t border-indigo-300/60 dark:border-indigo-500/30"></div>
+            <div class="w-full border-t border-dashed border-indigo-400/70 dark:border-indigo-400/40"></div>
+            <div class="w-full border-t border-indigo-300/60 dark:border-indigo-500/30"></div>
+          </div>
+          <!-- Watermark Prompt -->
+          <div id="canvas-hint" class="absolute inset-0 pointer-events-none flex items-center justify-center">
+            <span class="font-josefin text-xs sm:text-sm font-semibold uppercase tracking-widest text-slate-400/70 dark:text-slate-500/70 select-none" data-i18n="canvas_hint">এখানে লিখে টেস্ট করুন • Draw Here</span>
+          </div>
+          <canvas id="calligraphy-canvas" class="block w-full h-full cursor-crosshair"></canvas>
+        </div>
+
+        <!-- Canvas Toolbar: Colors, Size & Clear -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <!-- Ink Colors -->
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400" data-i18n="canvas_ink">রঙ:</span>
+            <button type="button" onclick="setBrushColor('#4f46e5')" aria-label="Indigo Ink" class="w-7 h-7 rounded-full bg-indigo-600 ring-2 ring-offset-2 ring-indigo-500 dark:ring-offset-slate-900 transition-transform active:scale-90 color-swatch" data-color="#4f46e5"></button>
+            <button type="button" onclick="setBrushColor('#0f172a')" aria-label="Obsidian Ink" class="w-7 h-7 rounded-full bg-slate-900 border border-slate-500 transition-transform active:scale-90 color-swatch" data-color="#0f172a"></button>
+            <button type="button" onclick="setBrushColor('#db2777')" aria-label="Rose Ink" class="w-7 h-7 rounded-full bg-pink-600 transition-transform active:scale-90 color-swatch" data-color="#db2777"></button>
+            <button type="button" onclick="setBrushColor('#0d9488')" aria-label="Teal Ink" class="w-7 h-7 rounded-full bg-teal-600 transition-transform active:scale-90 color-swatch" data-color="#0d9488"></button>
+            <button type="button" onclick="setBrushColor('#f59e0b')" aria-label="Gold Ink" class="w-7 h-7 rounded-full bg-amber-500 transition-transform active:scale-90 color-swatch" data-color="#f59e0b"></button>
+          </div>
+
+          <!-- Size Slider + Clear -->
+          <div class="flex items-center gap-3 flex-1 sm:flex-initial justify-end">
+            <label class="flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300">
+              <span data-i18n="canvas_size">সাইজ</span>
+              <input id="brush-size-slider" type="range" min="4" max="26" value="14" class="w-24 sm:w-28 accent-indigo-600 cursor-pointer" />
+            </label>
+            <button type="button" onclick="clearCanvas()" class="px-3.5 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-700 dark:text-rose-300 text-xs font-semibold flex items-center gap-1.5 transition-colors">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              <span data-i18n="canvas_clear">মুছুন</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Technical Deep-Dive Architecture Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Feature 1 -->
+        <div class="rounded-2xl bg-white/65 dark:bg-slate-900/55 backdrop-blur-xl border border-white/80 dark:border-slate-700/60 p-5 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </div>
+            <h3 class="font-bold text-base text-slate-900 dark:text-white" data-i18n="eng_f1_title">প্রোপ্রাইটারি ব্রাশ ইঞ্জিন (.PRBR & .PRZP)</h3>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="eng_f1_desc">
+            Infinite Painter নিজস্ব `.prbr` (একক ব্রাশ) এবং `.przp` (ব্রাশ সেট) ফরম্যাট ব্যবহার করে, যেখানে ১০০টিরও বেশি প্যারামিটার যেমন— Head Bitmap, Grain Texture, Tilt Angle, Pressure Curve ও Flow Dynamics নিখুঁতভাবে কন্ট্রোল করা যায়।
+          </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="rounded-2xl bg-white/65 dark:bg-slate-900/55 backdrop-blur-xl border border-white/80 dark:border-slate-700/60 p-5 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-teal-500/15 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <h3 class="font-bold text-base text-slate-900 dark:text-white" data-i18n="eng_f2_title">Lazy Guide ও স্মুথ কার্ভ স্ট্যাবিলাইজার</h3>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="eng_f2_desc">
+            মোবাইল টাচস্ক্রিনে আঙুল দিয়ে বাংলা মাত্রা, বাঁকানো কার্ভ বা আরবি খাত আঁকার সময় হাতের কাঁপুনি দূর করে ভেক্টরের মতো নিখুঁত মসৃণ লাইন তৈরি করতে Lazy Guide ও Smart Shape Detection দারুণ কার্যকর।
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="rounded-2xl bg-white/65 dark:bg-slate-900/55 backdrop-blur-xl border border-white/80 dark:border-slate-700/60 p-5 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-violet-500/15 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+            </div>
+            <h3 class="font-bold text-base text-slate-900 dark:text-white" data-i18n="eng_f3_title">এডিটেবল টেক্সট টুল ও কাস্টম ফন্ট ইমপোর্ট</h3>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="eng_f3_desc">
+            নিজস্ব TTF/OTF ফন্ট ইমপোর্ট করে এডিটেবল টেক্সট লেয়ার, স্ন্যাপিং গাইড, লেটার স্পেসিং, RTL (আরবি/উর্দু) সাপোর্ট এবং ব্যালেন্সড জাস্টিফিকেশন দিয়ে হাই-এন্ড পোস্টার ও বুক কভার টাইপোগ্রাফি তৈরি করা যায়।
+          </p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="rounded-2xl bg-white/65 dark:bg-slate-900/55 backdrop-blur-xl border border-white/80 dark:border-slate-700/60 p-5 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            </div>
+            <h3 class="font-bold text-base text-slate-900 dark:text-white" data-i18n="eng_f4_title">ক্যালিগ্রাফি গ্রিড, ক্লিপিং মাস্ক ও PSD এক্সপোর্ট</h3>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="eng_f4_desc">
+            আইসোমেট্রিক ও কাস্টম গ্রিড, ৩০টি ব্লেন্ড মোড, ক্লিপিং মাস্ক, গোল্ডেন টেক্সচার ওভারলে এবং সরাসরি লেয়ারসহ PSD / ট্রান্সপারেন্ট PNG এক্সপোর্ট সুবিধা আপনার ডিজাইনকে প্রিন্ট-রেডি করে তোলে।
+          </p>
+        </div>
+      </div>
+
+      <!-- Included Brush Categories Tags -->
+      <div class="rounded-2xl bg-white/65 dark:bg-slate-900/55 backdrop-blur-xl border border-white/80 dark:border-slate-700/60 p-5 space-y-3">
+        <h3 class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+          <svg class="w-5 h-5 text-violet-600 dark:text-violet-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          <span data-i18n="eng_cats_title">ব্রাশ প্যাকে যে ধরনের ব্রাশ পাচ্ছেন</span>
+        </h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-indigo-500/10 text-indigo-800 dark:text-indigo-200 border border-indigo-300/40" data-i18n="cat_1">বাংলা টাইপোগ্রাফি নিব</span>
+          <span class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-violet-500/10 text-violet-800 dark:text-violet-200 border border-violet-300/40" data-i18n="cat_2">আরবি ক্যালিগ্রাফি (সুলুস / নাসখ)</span>
+          <span class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-teal-500/10 text-teal-800 dark:text-teal-200 border border-teal-300/40" data-i18n="cat_3">মনোলাইন ও মডার্ন লেটারিং</span>
+          <span class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-fuchsia-500/10 text-fuchsia-800 dark:text-fuchsia-200 border border-fuchsia-300/40" data-i18n="cat_4">স্প্লিট নিব ও ফ্লোরাল স্ট্রোক</span>
+          <span class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-amber-500/10 text-amber-800 dark:text-amber-200 border border-amber-300/40" data-i18n="cat_5">সফট টেপার ও ইঙ্ক ব্রাশ</span>
+          <span class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-sky-500/10 text-sky-800 dark:text-sky-200 border border-sky-300/40" data-i18n="cat_6">চক, টেক্সচার ও শেডিং প্যাক</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 4: STEP-BY-STEP INJECTION GUIDE & FAQ
+         ========================================================= -->
+    <section id="panel-guide" class="tab-panel hidden animate-fade-slide space-y-6">
+
+      <!-- Guide Header -->
+      <div class="rounded-3xl bg-white/65 dark:bg-slate-900/60 backdrop-blur-2xl border border-white/85 dark:border-slate-700/60 p-5 sm:p-7 space-y-2 shadow-sm">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-500/15 text-teal-700 dark:text-teal-300 text-xs font-josefin font-bold uppercase tracking-wider">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span data-i18n="guide_badge">Step-by-Step Setup Workflow</span>
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white" data-i18n="guide_title">
+          কীভাবে ব্রাশ ইঞ্জেক্ট করবেন?
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300" data-i18n="guide_subtitle">
+          কোনো জটিলতা ছাড়াই মাত্র ৫টি সহজ ধাপে আপনার Infinite Painter-এ সব ব্রাশ সেটআপ করুন।
+        </p>
+      </div>
+
+      <!-- 5-Step Vertical Timeline Cards -->
+      <div class="space-y-3.5">
+        <!-- Step 1 -->
+        <div class="rounded-2xl bg-white/70 dark:bg-slate-900/60 backdrop-blur-xl border border-white/85 dark:border-slate-700/60 p-4 sm:p-5 flex items-start gap-4 shadow-sm">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-500 text-white font-josefin font-bold text-lg flex items-center justify-center shrink-0 shadow-md shadow-indigo-500/25">01</div>
+          <div class="space-y-1">
+            <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white" data-i18n="step1_title">তিনটি ফাইল ডাউনলোড করুন</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="step1_desc">
+              ডাউনলোড হাব থেকে <span class="font-josefin font-semibold">Infinite.Painter.-.IPSG.apk</span>, <span class="font-josefin font-semibold">Infinite-Painter-Brush-SG.zip</span> এবং <span class="font-josefin font-semibold">IPSG.Brush.Injector.apk</span> ফাইলগুলো আপনার ফোনের <span class="font-josefin font-semibold">Downloads</span> ফোল্ডারে সেভ করুন।
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="rounded-2xl bg-white/70 dark:bg-slate-900/60 backdrop-blur-xl border border-white/85 dark:border-slate-700/60 p-4 sm:p-5 flex items-start gap-4 shadow-sm">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-violet-600 to-purple-500 text-white font-josefin font-bold text-lg flex items-center justify-center shrink-0 shadow-md shadow-violet-500/25">02</div>
+          <div class="space-y-1">
+            <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white" data-i18n="step2_title">Infinite Painter (IPSG) ইনস্টল করে একবার ওপেন করুন</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="step2_desc">
+              আগের পুরনো ভার্সন থাকলে ব্যাকআপ নিয়ে আনইনস্টল করুন। এরপর IPSG Infinite Painter অ্যাপটি ইনস্টল করে একবার ওপেন করে স্টোরেজ পারমিশন দিন এবং বন্ধ করে দিন—যাতে অ্যাপের ব্রাশ ডিরেক্টরি তৈরি হয়।
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="rounded-2xl bg-white/70 dark:bg-slate-900/60 backdrop-blur-xl border border-white/85 dark:border-slate-700/60 p-4 sm:p-5 flex items-start gap-4 shadow-sm">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-fuchsia-600 to-pink-500 text-white font-josefin font-bold text-lg flex items-center justify-center shrink-0 shadow-md shadow-fuchsia-500/25">03</div>
+          <div class="space-y-1">
+            <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white" data-i18n="step3_title">IPSG Brush Injector ইনস্টল ও ওপেন করুন</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="step3_desc">
+              এবার <span class="font-josefin font-semibold">IPSG.Brush.Injector.apk</span> ইনস্টল করে ওপেন করুন এবং প্রয়োজনীয় ফাইল অ্যাক্সেস পারমিশন (Storage Access) অ্যালাউ করুন।
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="rounded-2xl bg-white/70 dark:bg-slate-900/60 backdrop-blur-xl border border-white/85 dark:border-slate-700/60 p-4 sm:p-5 flex items-start gap-4 shadow-sm">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-teal-500 to-emerald-500 text-white font-josefin font-bold text-lg flex items-center justify-center shrink-0 shadow-md shadow-teal-500/25">04</div>
+          <div class="space-y-1">
+            <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white" data-i18n="step4_title">ব্রাশ ZIP সিলেক্ট করে ইঞ্জেক্ট করুন</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="step4_desc">
+              জিপ ফাইলটি ম্যানুয়ালি এক্সট্র্যাক্ট করার প্রয়োজন নেই! ইঞ্জেক্টর অ্যাপের ভেতর থেকে <span class="font-josefin font-semibold">Infinite-Painter-Brush-SG.zip</span> সিলেক্ট করুন এবং <strong>Inject</strong> বাটনে ট্যাপ করুন। প্রসেস শেষ হওয়া পর্যন্ত কয়েক সেকেন্ড অপেক্ষা করুন।
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="rounded-2xl bg-white/70 dark:bg-slate-900/60 backdrop-blur-xl border border-white/85 dark:border-slate-700/60 p-4 sm:p-5 flex items-start gap-4 shadow-sm">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-500 text-white font-josefin font-bold text-lg flex items-center justify-center shrink-0 shadow-md shadow-amber-500/25">05</div>
+          <div class="space-y-1">
+            <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white" data-i18n="step5_title">Infinite Painter ওপেন করে ডিজাইন শুরু করুন!</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="step5_desc">
+              ইঞ্জেকশন সফল হলে Infinite Painter ওপেন করে ব্রাশ প্যানেলে যান—সব কিউরেটেড টাইপোগ্রাফি ও ক্যালিগ্রাফি ব্রাশ ফোল্ডার আকারে সাজানো অবস্থায় পেয়ে যাবেন।
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive FAQ Accordion -->
+      <div class="rounded-3xl bg-white/65 dark:bg-slate-900/60 backdrop-blur-2xl border border-white/85 dark:border-slate-700/60 p-5 sm:p-6 space-y-3">
+        <h3 class="font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2 mb-1">
+          <svg class="w-5 h-5 text-indigo-600 dark:text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span data-i18n="faq_heading">সাধারণ প্রশ্ন ও সমাধান (FAQ)</span>
+        </h3>
+
+        <!-- FAQ Item 1 -->
+        <div class="rounded-2xl bg-white/75 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 font-semibold text-sm sm:text-base text-slate-800 dark:text-slate-100">
+            <span data-i18n="faq1_q">জিপ ফাইলটি কি আগে আনজিপ করতে হবে?</span>
+            <svg class="faq-chevron w-5 h-5 text-indigo-500 transition-transform duration-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-body hidden px-4 pb-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-700/60 pt-3" data-i18n="faq1_a">
+            না, আনজিপ করার প্রয়োজন নেই। সরাসরি ডাউনলোড করা Infinite-Painter-Brush-SG.zip ফাইলটি IPSG Brush Injector দিয়ে সিলেক্ট করলেই অটোমেটিক ইঞ্জেক্ট হয়ে যাবে।
+          </div>
+        </div>
+
+        <!-- FAQ Item 2 -->
+        <div class="rounded-2xl bg-white/75 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 font-semibold text-sm sm:text-base text-slate-800 dark:text-slate-100">
+            <span data-i18n="faq2_q">ব্রাশ শো না করলে কী করবো?</span>
+            <svg class="faq-chevron w-5 h-5 text-indigo-500 transition-transform duration-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-body hidden px-4 pb-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-700/60 pt-3" data-i18n="faq2_a">
+            Infinite Painter অ্যাপটি সম্পূর্ণ ক্লোজ (Force Stop / Recent থেকে রিমুভ) করে পুনরায় ওপেন করুন। এছাড়া নিশ্চিত করুন যে আপনি ডাউনলোড হাবের IPSG ভার্সন অ্যাপটিই ইনস্টল করেছেন।
+          </div>
+        </div>
+
+        <!-- FAQ Item 3 -->
+        <div class="rounded-2xl bg-white/75 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 font-semibold text-sm sm:text-base text-slate-800 dark:text-slate-100">
+            <span data-i18n="faq3_q">ফটোশপ (.ABR) বা Procreate ব্রাশ কি এতে কাজ করে?</span>
+            <svg class="faq-chevron w-5 h-5 text-indigo-500 transition-transform duration-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-body hidden px-4 pb-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-700/60 pt-3" data-i18n="faq3_a">
+            Infinite Painter মূলত নিজস্ব .PRBR ও .PRZP ফরম্যাট সাপোর্ট করে; তাই আমাদের ShimulGraphi প্যাকে শুধুমাত্র Infinite Painter-এর জন্য পরীক্ষিত ও সামঞ্জস্যপূর্ণ ব্রাশগুলোই রাখা হয়েছে।
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 5: DISCLAIMER, SOURCE TRANSPARENCY & SHIMULGRAPHI CREDITS
+         ========================================================= -->
+    <section id="panel-notice" class="tab-panel hidden animate-fade-slide space-y-6">
+
+      <!-- Prominent Warning / Disclaimer Hero Card -->
+      <div class="rounded-3xl bg-gradient-to-br from-amber-50/90 via-white/80 to-rose-50/80 dark:from-amber-950/45 dark:via-slate-900/75 dark:to-rose-950/35 backdrop-blur-2xl border border-amber-300/80 dark:border-amber-600/50 p-5 sm:p-8 shadow-md space-y-4">
+        <div class="flex items-start gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div class="space-y-1.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-josefin font-bold uppercase tracking-wider bg-amber-500/20 text-amber-800 dark:text-amber-200" data-i18n="notice_badge">
+              Important Notice & Disclaimer
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white" data-i18n="notice_title">
+              সতর্কতা ও ব্রাশ সোর্স ডিসক্লেইমার
+            </h2>
+          </div>
+        </div>
+
+        <p class="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed" data-i18n="notice_main_text">
+          এই প্রজেক্টে যুক্ত করা ব্রাশগুলো ইন্টারনেটের <strong>বিভিন্ন উন্মুক্ত সোর্স ও ডিজাইনার কমিউনিটি</strong> থেকে সংগ্রহ করে ডিজাইনারদের সুবিধার্থে একত্রিত করা হয়েছে। প্রতিটি ব্রাশের মূল স্বত্ব ও কৃতিত্ব (Credit) সংশ্লিষ্ট অরিজিনাল ব্রাশ নির্মাতাদের। <strong>ShimulGraphi</strong> কেবলমাত্র বিভিন্ন দিক গভীরভাবে এনালাইসিস ও পর্যবেক্ষণ করে ব্রাশগুলোকে একটি স্ট্যাবল ও সহজে ইঞ্জেক্টযোগ্য প্যাকেজে সাজিয়ে দিয়েছে।
+        </p>
+      </div>
+
+      <!-- Detailed Policy Points -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-2xl bg-white/65 dark:bg-slate-900/60 backdrop-blur-xl border border-white/85 dark:border-slate-700/60 p-5 space-y-2">
+          <div class="flex items-center gap-2.5 text-indigo-700 dark:text-indigo-300 font-bold text-base">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M14.83 14.83a4 4 0 1 1 0-5.66"/></svg>
+            <span data-i18n="pol1_title">কপিরাইট ও মূল নির্মাতার সম্মান</span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="pol1_desc">
+            কোনো নির্দিষ্ট ব্রাশ বা টেক্সচারের উপর অরিজিনাল ক্রিয়েটরের কপিরাইট থাকলে তা সম্পূর্ণভাবে তাঁদেরই অধীনে। কোনো ক্রিয়েটর তাঁর ব্রাশ সরিয়ে নিতে চাইলে আমাদের জানালে তাৎক্ষণিকভাবে রিমুভ করা হবে।
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-white/65 dark:bg-slate-900/60 backdrop-blur-xl border border-white/85 dark:border-slate-700/60 p-5 space-y-2">
+          <div class="flex items-center gap-2.5 text-teal-700 dark:text-teal-300 font-bold text-base">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span data-i18n="pol2_title">বাণিজ্যিক ব্যবহার ও সতর্কতা</span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="pol2_desc">
+            ব্যক্তিগত প্র্যাকটিস, শিক্ষা ও সৃজনশীল ডিজাইনের জন্য এই প্যাকটি অত্যন্ত সহায়ক। তবে বড় কোনো কমার্শিয়াল প্রজেক্টে থার্ড-পার্টি টেক্সচারযুক্ত ব্রাশ ব্যবহারের আগে লাইসেন্স যাচাই করে নেওয়ার পরামর্শ রইল।
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-white/65 dark:bg-slate-900/60 backdrop-blur-xl border border-white/85 dark:border-slate-700/60 p-5 space-y-2">
+          <div class="flex items-center gap-2.5 text-violet-700 dark:text-violet-300 font-bold text-base">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            <span data-i18n="pol3_title">ট্রেডমার্ক ডিসক্লেইমার</span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="pol3_desc">
+            Infinite Painter™ হলো Infinite Studio LLC-এর নিবন্ধিত ট্রেডমার্ক। ShimulGraphi একটি স্বাধীন কমিউনিটি প্রজেক্ট এবং এর সাথে মূল ডেভেলপার কোম্পানির কোনো অফিসিয়াল অংশীদারিত্ব নেই।
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-white/65 dark:bg-slate-900/60 backdrop-blur-xl border border-white/85 dark:border-slate-700/60 p-5 space-y-2">
+          <div class="flex items-center gap-2.5 text-rose-700 dark:text-rose-300 font-bold text-base">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span data-i18n="pol4_title">ব্যাকআপ ও নিরাপদ ব্যবহার</span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="pol4_desc">
+            নতুন ব্রাশ ইঞ্জেক্ট করার আগে আপনার পুরনো গুরুত্বপূর্ণ প্রজেক্ট ফাইল (.pntr বা .psd) নিরাপদে ব্যাকআপ করে রাখুন। সর্বদা অফিসিয়াল GitHub রিলিজ লিংক থেকেই ফাইল ডাউনলোড করুন।
+          </p>
+        </div>
+      </div>
+
+      <!-- ShimulGraphi Brand Signature Card -->
+      <div class="rounded-3xl bg-gradient-to-r from-indigo-600/90 via-violet-600/90 to-teal-600/90 text-white p-6 sm:p-8 shadow-xl shadow-indigo-500/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <p class="font-josefin text-xs uppercase tracking-[0.2em] text-indigo-100">Crafted & Curated By</p>
+          <h3 class="font-josefin font-bold text-2xl sm:text-3xl tracking-tight">Shimul<span class="italic font-semibold">Graphi</span></h3>
+          <p class="text-sm text-white/85 max-w-xl" data-i18n="brand_bio">
+            বাংলা টাইপোগ্রাফি, ক্যালিগ্রাফি এবং মোবাইল গ্রাফিক ডিজাইন কমিউনিটিকে আরও সমৃদ্ধ ও সহজলভ্য করার লক্ষ্যে নিরলস প্রচেষ্টা।
+          </p>
+        </div>
+        <button type="button" onclick="switchTab('downloads')" class="shrink-0 px-5 py-3 rounded-2xl bg-white text-indigo-700 font-semibold text-sm hover:bg-indigo-50 active:scale-95 transition-all shadow-md">
+          <span data-i18n="brand_cta">ডাউনলোড হাবে ফিরে যান</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== COMPACT FOOTER ==================== -->
+    <footer class="mt-10 pt-6 border-t border-slate-300/60 dark:border-slate-700/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="font-josefin font-bold text-slate-800 dark:text-slate-200">ShimulGraphi</span>
+        <span>•</span>
+        <span data-i18n="footer_rights">Infinite Painter Brush Injector Hub</span>
+      </div>
+      <p class="text-center sm:text-right text-xs" data-i18n="footer_note">
+        সবগুলো ব্রাশ বিভিন্ন সোর্স থেকে সংগৃহীত ও স্ট্যাবলভাবে সাজানো
+      </p>
+    </footer>
+  </main>
+
+  <!-- ==================== MOBILE FLOATING GLASS BOTTOM TAB BAR ==================== -->
+  <nav aria-label="Mobile Tab Navigation" class="md:hidden fixed bottom-3 left-3 right-3 z-40">
+    <div class="max-w-md mx-auto rounded-2xl bg-white/80 dark:bg-slate-900/85 backdrop-blur-2xl border border-white/90 dark:border-slate-700/75 shadow-[0_10px_35px_rgba(30,41,59,0.18)] dark:shadow-[0_10px_35px_rgba(0,0,0,0.65)] px-1.5 py-1.5 grid grid-cols-5 gap-1">
+      <button type="button" data-mobile-tab="overview" onclick="switchTab('overview')" class="mobile-tab-btn py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition-all">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span class="truncate max-w-full" data-i18n="m_tab_overview">হোম</span>
+      </button>
+
+      <button type="button" data-mobile-tab="downloads" onclick="switchTab('downloads')" class="mobile-tab-btn py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition-all">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span class="truncate max-w-full" data-i18n="m_tab_downloads">ডাউনলোড</span>
+      </button>
+
+      <button type="button" data-mobile-tab="engine" onclick="switchTab('engine')" class="mobile-tab-btn py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition-all">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+        <span class="truncate max-w-full" data-i18n="m_tab_engine">ব্রাশ</span>
+      </button>
+
+      <button type="button" data-mobile-tab="guide" onclick="switchTab('guide')" class="mobile-tab-btn py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition-all">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span class="truncate max-w-full" data-i18n="m_tab_guide">গাইড</span>
+      </button>
+
+      <button type="button" data-mobile-tab="notice" onclick="switchTab('notice')" class="mobile-tab-btn py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition-all">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span class="truncate max-w-full" data-i18n="m_tab_notice">সতর্কতা</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== APPLICATION LOGIC (JS) ==================== -->
+  <script>
+    /* ============================================================
+       1. BILINGUAL DICTIONARY (BANGLA DEFAULT + ENGLISH)
+       ============================================================ */
+    const TRANSLATIONS = {
+      bn: {
+        header_subtitle: 'Infinite Painter Brush Injector',
+        tab_overview: 'ওভারভিউ',
+        tab_downloads: 'ডাউনলোড হাব',
+        tab_engine: 'ব্রাশ ও টাইপোগ্রাফি',
+        tab_guide: 'ইঞ্জেকশন গাইড',
+        tab_notice: 'সতর্কতা',
+        m_tab_overview: 'হোম',
+        m_tab_downloads: 'ডাউনলোড',
+        m_tab_engine: 'ব্রাশ',
+        m_tab_guide: 'গাইড',
+        m_tab_notice: 'সতর্কতা',
+        hero_badge: 'স্ট্যাবল রিলিজ • ShimulGraphi অফিসিয়াল ব্রাশ ইঞ্জেক্টর',
+        hero_title_line2: 'টাইপোগ্রাফি ও ক্যালিগ্রাফি ব্রাশ ইঞ্জেক্টর',
+        hero_desc: 'মোবাইল ফোনে প্রফেশনাল বাংলা, আরবি ও ইংরেজি টাইপোগ্রাফি এবং ক্যালিগ্রাফি ডিজাইনের জন্য Infinite Painter-এর সম্পূর্ণ কিউরেটেড ব্রাশ প্যাক ও ১-ট্যাপ ব্রাশ ইঞ্জেক্টর সলিউশন — <strong>ShimulGraphi</strong>-এর গভীর এনালাইসিস ও স্ট্যাবল কনফিগারেশনে সাজানো।',
+        hero_cta_download: 'ফাইলগুলো ডাউনলোড করুন',
+        hero_cta_test: 'লাইভ ব্রাশ টেস্ট করুন',
+        eco_label: 'IPSG ৩-ইন-১ ইকোসিস্টেম',
+        eco_item1: 'কম্প্যাটিবল টাইপোগ্রাফি এডিশন অ্যাপ',
+        eco_item2: 'কিউরেটেড ক্যালিগ্রাফি ও আর্ট ব্রাশ আর্কাইভ',
+        eco_item3: 'অটোমেটেড ১-ট্যাপ ব্রাশ ইঞ্জেক্টর টুল',
+        stat_settings: 'কাস্টমাইজেবল ব্রাশ সেটিংস',
+        stat_inject: 'দ্রুত ব্রাশ ইঞ্জেকশন প্রসেস',
+        stat_color: 'ডিপ কালার ও PSD লেয়ার সাপোর্ট',
+        stat_typo: 'টাইপোগ্রাফি ও ক্যালিগ্রাফি রেডি',
+        why_1_title: 'ক্যালিগ্রাফি ও টাইপোগ্রাফির জন্য অপ্টিমাইজড',
+        why_1_desc: 'বাংলা, আরবি ও ইংরেজি লেটারিংয়ের স্ট্রোক অ্যাঙ্গেল, নিব টেপারিং এবং স্মুথ Lazy Guide ব্যবহারের জন্য বাছাইকৃত প্রিমিয়াম ব্রাশগুলো একত্রিত করা হয়েছে।',
+        why_2_title: 'গভীর এনালাইসিস ও স্ট্যাবল পারফরম্যান্স',
+        why_2_desc: 'ম্যানুয়াল ফাইল কপি-পেস্ট ও ক্র্যাশ সমস্যা এড়াতে প্রতিটি ব্রাশ ফরম্যাট পর্যবেক্ষণ করে IPSG Injector-এর সাথে পারফেক্ট সামঞ্জস্য রাখা হয়েছে।',
+        why_3_title: 'এক ক্লিকেই সম্পূর্ণ ওয়ার্কফ্লো',
+        why_3_desc: 'আলাদা আলাদা .prbr বা .przp ফাইল খুঁজতে হবে না। শুধুমাত্র অ্যাপ, ব্রাশ জিপ ও ইঞ্জেক্টর ডাউনলোড করে কয়েক সেকেন্ডেই সব ব্রাশ রেডি করুন।',
+        mini_warn_title: 'গুরুত্বপূর্ণ সতর্কতা ও সোর্স তথ্য',
+        mini_warn_desc: 'এই প্যাকের ব্রাশগুলো বিভিন্ন অনলাইন ও কমিউনিটি সোর্স থেকে সংগ্রহ করে ShimulGraphi দ্বারা যাচাই ও একত্রিত করা হয়েছে। বিস্তারিত জানতে সতর্কতা ট্যাব দেখুন।',
+        mini_warn_btn: 'বিস্তারিত পড়ুন →',
+        dl_badge: 'GitHub Direct Releases • ভেরিফায়েড লিংক',
+        dl_title: 'অফিশিয়াল ডাউনলোড হাব',
+        dl_subtitle: 'সঠিকভাবে ব্রাশ ইঞ্জেক্ট করার জন্য নিচের ৩টি ফাইলই ধারাবাহিকভাবে ডাউনলোড করুন।',
+        dl_tracker_title: 'ডাউনলোড চেকলিস্ট',
+        dl_tracker_sub: 'সব ৩টি ফাইল সংগ্রহ করুন',
+        dl_tracker_done: 'সব ৩টি ফাইল ডাউনলোড সম্পন্ন!',
+        dl_step_1: 'ধাপ ০১ • মূল অ্যাপ',
+        dl_step_2: 'ধাপ ০২ • ব্রাশ প্যাক',
+        dl_step_3: 'ধাপ ০৩ • ইঞ্জেক্টর টুল',
+        dl_card1_desc: 'IPSG ব্রাশ ইঞ্জেক্টরের সাথে ১০০% সামঞ্জস্যপূর্ণ Infinite Painter অ্যাপ এডিশন। টাইপোগ্রাফি, লেয়ার মাস্ক, ক্যালিগ্রাফি গ্রিড ও স্মুথ স্ট্রোকের জন্য স্ট্যাবল বিল্ড।',
+        dl_c1_f1: 'IPSG ইঞ্জেক্টর ফুল কম্প্যাটিবিলিটি',
+        dl_c1_f2: 'কাস্টম ফন্ট ও এডিটেবল টেক্সট টুল',
+        dl_c1_f3: 'ল্যাগ-মুক্ত ৬৪-বিট কালার ও লেয়ার ইঞ্জিন',
+        dl_card2_desc: 'বিভিন্ন সোর্স থেকে বাছাইকৃত ও কিউরেটেড ক্যালিগ্রাফি, বাংলা টাইপোগ্রাফি, আরবি খাত, মনোলাইন ও আর্টিস্টিক ব্রাশের সম্পূর্ণ জিপ আর্কাইভ।',
+        dl_c2_f1: 'ক্যালিগ্রাফি, ফ্ল্যাট নিব ও ব্রাশ পেন কালেকশন',
+        dl_c2_f2: 'আনজিপ না করেই ইঞ্জেক্টর দিয়ে সরাসরি লোড',
+        dl_c2_f3: 'ক্যাটাগরি অনুযায়ী সুন্দর ফোল্ডার স্ট্রাকচার',
+        dl_card3_desc: 'ShimulGraphi-এর ডেভেলপকৃত স্মার্ট ব্রাশ ইঞ্জেক্টর অ্যাপ। ডাউনলোড করা ব্রাশ জিপ ফাইল সিলেক্ট করে এক ট্যাপেই Infinite Painter-এ সেটআপ করে ফেলুন।',
+        dl_c3_f1: 'কোনো রুট (Root) ছাড়াই সম্পূর্ণ নিরাপদ ইঞ্জেকশন',
+        dl_c3_f2: 'অটো-ডিরেক্টরি ডিটেকশন ও ব্যাচ ইমপোর্ট',
+        dl_c3_f3: 'হালকা, দ্রুত ও ক্লিন ইউজার ইন্টারফেস',
+        btn_download_app: 'অ্যাপ ডাউনলোড করুন',
+        btn_download_zip: 'ব্রাশ জিপ ডাউনলোড করুন',
+        btn_download_injector: 'ইঞ্জেক্টর ডাউনলোড করুন',
+        btn_copy_link: 'ডাইরেক্ট লিংক কপি করুন',
+        dl_next_hint: 'তিনটি ফাইল ডাউনলোড হয়ে গেছে? এখন সহজ ধাপে ধাপে ইঞ্জেকশন গাইড অনুসরণ করুন।',
+        dl_goto_guide: 'ইঞ্জেকশন গাইড দেখুন →',
+        eng_badge: 'Infinite Painter গভীর বিশ্লেষণ',
+        eng_title: 'টাইপোগ্রাফি ও ক্যালিগ্রাফির নাড়িভুঁড়ি',
+        eng_subtitle: 'কেন Infinite Painter মোবাইল টাইপোগ্রাফি এবং ক্যালিগ্রাফি ডিজাইনারদের প্রথম পছন্দ? এর নিজস্ব ব্রাশ ইঞ্জিন, স্ট্রোক স্ট্যাবিলাইজেশন এবং প্রফেশনাল টুলগুলো জেনে নিন।',
+        canvas_title: 'ইন্টার‍্যাক্টিভ ক্যালিগ্রাফি নিব প্রিভিউ',
+        canvas_sub: 'আঙুল বা মাউস দিয়ে নিচের প্যাডে বাংলা, আরবি বা ইংরেজি স্ট্রোক এঁকে ব্রাশের আচরণ পরীক্ষা করুন।',
+        brush_flat: 'ফ্ল্যাট নিব (40°)',
+        brush_mono: 'মনোলাইন',
+        brush_taper: 'সফট টেপার',
+        canvas_hint: 'এখানে লিখে টেস্ট করুন • Draw Here',
+        canvas_ink: 'রঙ:',
+        canvas_size: 'সাইজ',
+        canvas_clear: 'মুছুন',
+        eng_f1_title: 'প্রোপ্রাইটারি ব্রাশ ইঞ্জিন (.PRBR & .PRZP)',
+        eng_f1_desc: 'Infinite Painter নিজস্ব .prbr (একক ব্রাশ) এবং .przp (ব্রাশ সেট) ফরম্যাট ব্যবহার করে, যেখানে ১০০টিরও বেশি প্যারামিটার যেমন— Head Bitmap, Grain Texture, Tilt Angle, Pressure Curve ও Flow Dynamics নিখুঁতভাবে কন্ট্রোল করা যায়।',
+        eng_f2_title: 'Lazy Guide ও স্মুথ কার্ভ স্ট্যাবিলাইজার',
+        eng_f2_desc: 'মোবাইল টাচস্ক্রিনে আঙুল দিয়ে বাংলা মাত্রা, বাঁকানো কার্ভ বা আরবি খাত আঁকার সময় হাতের কাঁপুনি দূর করে ভেক্টরের মতো নিখুঁত মসৃণ লাইন তৈরি করতে Lazy Guide ও Smart Shape Detection দারুণ কার্যকর।',
+        eng_f3_title: 'এডিটেবল টেক্সট টুল ও কাস্টম ফন্ট ইমপোর্ট',
+        eng_f3_desc: 'নিজস্ব TTF/OTF ফন্ট ইমপোর্ট করে এডিটেবল টেক্সট লেয়ার, স্ন্যাপিং গাইড, লেটার স্পেসিং, RTL (আরবি/উর্দু) সাপোর্ট এবং ব্যালেন্সড জাস্টিফিকেশন দিয়ে হাই-এন্ড পোস্টার ও বুক কভার টাইপোগ্রাফি তৈরি করা যায়।',
+        eng_f4_title: 'ক্যালিগ্রাফি গ্রিড, ক্লিপিং মাস্ক ও PSD এক্সপোর্ট',
+        eng_f4_desc: 'আইসোমেট্রিক ও কাস্টম গ্রিড, ৩০টি ব্লেন্ড মোড, ক্লিপিং মাস্ক, গোল্ডেন টেক্সচার ওভারলে এবং সরাসরি লেয়ারসহ PSD / ট্রান্সপারেন্ট PNG এক্সপোর্ট সুবিধা আপনার ডিজাইনকে প্রিন্ট-রেডি করে তোলে।',
+        eng_cats_title: 'ব্রাশ প্যাকে যে ধরনের ব্রাশ পাচ্ছেন',
+        cat_1: 'বাংলা টাইপোগ্রাফি নিব',
+        cat_2: 'আরবি ক্যালিগ্রাফি (সুলুস / নাসখ)',
+        cat_3: 'মনোলাইন ও মডার্ন লেটারিং',
+        cat_4: 'স্প্লিট নিব ও ফ্লোরাল স্ট্রোক',
+        cat_5: 'সফট টেপার ও ইঙ্ক ব্রাশ',
+        cat_6: 'চক, টেক্সচার ও শেডিং প্যাক',
+        guide_badge: 'ধাপে ধাপে সেটআপ গাইড',
+        guide_title: 'কীভাবে ব্রাশ ইঞ্জেক্ট করবেন?',
+        guide_subtitle: 'কোনো জটিলতা ছাড়াই মাত্র ৫টি সহজ ধাপে আপনার Infinite Painter-এ সব ব্রাশ সেটআপ করুন।',
+        step1_title: 'তিনটি ফাইল ডাউনলোড করুন',
+        step1_desc: 'ডাউনলোড হাব থেকে Infinite.Painter.-.IPSG.apk, Infinite-Painter-Brush-SG.zip এবং IPSG.Brush.Injector.apk ফাইলগুলো আপনার ফোনের Downloads ফোল্ডারে সেভ করুন।',
+        step2_title: 'Infinite Painter (IPSG) ইনস্টল করে একবার ওপেন করুন',
+        step2_desc: 'আগের পুরনো ভার্সন থাকলে ব্যাকআপ নিয়ে আনইনস্টল করুন। এরপর IPSG Infinite Painter অ্যাপটি ইনস্টল করে একবার ওপেন করে স্টোরেজ পারমিশন দিন এবং বন্ধ করে দিন—যাতে অ্যাপের ব্রাশ ডিরেক্টরি তৈরি হয়।',
+        step3_title: 'IPSG Brush Injector ইনস্টল ও ওপেন করুন',
+        step3_desc: 'এবার IPSG.Brush.Injector.apk ইনস্টল করে ওপেন করুন এবং প্রয়োজনীয় ফাইল অ্যাক্সেস পারমিশন (Storage Access) অ্যালাউ করুন।',
+        step4_title: 'ব্রাশ ZIP সিলেক্ট করে ইঞ্জেক্ট করুন',
+        step4_desc: 'জিপ ফাইলটি ম্যানুয়ালি এক্সট্র্যাক্ট করার প্রয়োজন নেই! ইঞ্জেক্টর অ্যাপের ভেতর থেকে Infinite-Painter-Brush-SG.zip সিলেক্ট করুন এবং Inject বাটনে ট্যাপ করুন। প্রসেস শেষ হওয়া পর্যন্ত কয়েক সেকেন্ড অপেক্ষা করুন।',
+        step5_title: 'Infinite Painter ওপেন করে ডিজাইন শুরু করুন!',
+        step5_desc: 'ইঞ্জেকশন সফল হলে Infinite Painter ওপেন করে ব্রাশ প্যানেলে যান—সব কিউরেটেড টাইপোগ্রাফি ও ক্যালিগ্রাফি ব্রাশ ফোল্ডার আকারে সাজানো অবস্থায় পেয়ে যাবেন।',
+        faq_heading: 'সাধারণ প্রশ্ন ও সমাধান (FAQ)',
+        faq1_q: 'জিপ ফাইলটি কি আগে আনজিপ করতে হবে?',
+        faq1_a: 'না, আনজিপ করার প্রয়োজন নেই। সরাসরি ডাউনলোড করা Infinite-Painter-Brush-SG.zip ফাইলটি IPSG Brush Injector দিয়ে সিলেক্ট করলেই অটোমেটিক ইঞ্জেক্ট হয়ে যাবে।',
+        faq2_q: 'ব্রাশ শো না করলে কী করবো?',
+        faq2_a: 'Infinite Painter অ্যাপটি সম্পূর্ণ ক্লোজ (Force Stop / Recent থেকে রিমুভ) করে পুনরায় ওপেন করুন। এছাড়া নিশ্চিত করুন যে আপনি ডাউনলোড হাবের IPSG ভার্সন অ্যাপটিই ইনস্টল করেছেন।',
+        faq3_q: 'ফটোশপ (.ABR) বা Procreate ব্রাশ কি এতে কাজ করে?',
+        faq3_a: 'Infinite Painter মূলত নিজস্ব .PRBR ও .PRZP ফরম্যাট সাপোর্ট করে; তাই আমাদের ShimulGraphi প্যাকে শুধুমাত্র Infinite Painter-এর জন্য পরীক্ষিত ও সামঞ্জস্যপূর্ণ ব্রাশগুলোই রাখা হয়েছে।',
+        notice_badge: 'গুরুত্বপূর্ণ সতর্কতা ও নীতিমালা',
+        notice_title: 'সতর্কতা ও ব্রাশ সোর্স ডিসক্লেইমার',
+        notice_main_text: 'এই প্রজেক্টে যুক্ত করা ব্রাশগুলো ইন্টারনেটের <strong>বিভিন্ন উন্মুক্ত সোর্স ও ডিজাইনার কমিউনিটি</strong> থেকে সংগ্রহ করে ডিজাইনারদের সুবিধার্থে একত্রিত করা হয়েছে। প্রতিটি ব্রাশের মূল স্বত্ব ও কৃতিত্ব (Credit) সংশ্লিষ্ট অরিজিনাল ব্রাশ নির্মাতাদের। <strong>ShimulGraphi</strong> কেবলমাত্র বিভিন্ন দিক গভীরভাবে এনালাইসিস ও পর্যবেক্ষণ করে ব্রাশগুলোকে একটি স্ট্যাবল ও সহজে ইঞ্জেক্টযোগ্য প্যাকেজে সাজিয়ে দিয়েছে।',
+        pol1_title: 'কপিরাইট ও মূল নির্মাতার সম্মান',
+        pol1_desc: 'কোনো নির্দিষ্ট ব্রাশ বা টেক্সচারের উপর অরিজিনাল ক্রিয়েটরের কপিরাইট থাকলে তা সম্পূর্ণভাবে তাঁদেরই অধীনে। কোনো ক্রিয়েটর তাঁর ব্রাশ সরিয়ে নিতে চাইলে আমাদের জানালে তাৎক্ষণিকভাবে রিমুভ করা হবে।',
+        pol2_title: 'বাণিজ্যিক ব্যবহার ও সতর্কতা',
+        pol2_desc: 'ব্যক্তিগত প্র্যাকটিস, শিক্ষা ও সৃজনশীল ডিজাইনের জন্য এই প্যাকটি অত্যন্ত সহায়ক। তবে বড় কোনো কমার্শিয়াল প্রজেক্টে থার্ড-পার্টি টেক্সচারযুক্ত ব্রাশ ব্যবহারের আগে লাইসেন্স যাচাই করে নেওয়ার পরামর্শ রইল।',
+        pol3_title: 'ট্রেডমার্ক ডিসক্লেইমার',
+        pol3_desc: 'Infinite Painter™ হলো Infinite Studio LLC-এর নিবন্ধিত ট্রেডমার্ক। ShimulGraphi একটি স্বাধীন কমিউনিটি প্রজেক্ট এবং এর সাথে মূল ডেভেলপার কোম্পানির কোনো অফিসিয়াল অংশীদারিত্ব নেই।',
+        pol4_title: 'ব্যাকআপ ও নিরাপদ ব্যবহার',
+        pol4_desc: 'নতুন ব্রাশ ইঞ্জেক্ট করার আগে আপনার পুরনো গুরুত্বপূর্ণ প্রজেক্ট ফাইল (.pntr বা .psd) নিরাপদে ব্যাকআপ করে রাখুন। সর্বদা অফিসিয়াল GitHub রিলিজ লিংক থেকেই ফাইল ডাউনলোড করুন।',
+        brand_bio: 'বাংলা টাইপোগ্রাফি, ক্যালিগ্রাফি এবং মোবাইল গ্রাফিক ডিজাইন কমিউনিটিকে আরও সমৃদ্ধ ও সহজলভ্য করার লক্ষ্যে নিরলস প্রচেষ্টা।',
+        brand_cta: 'ডাউনলোড হাবে ফিরে যান',
+        footer_rights: 'Infinite Painter Brush Injector Hub',
+        footer_note: 'সবগুলো ব্রাশ বিভিন্ন সোর্স থেকে সংগৃহীত ও স্ট্যাবলভাবে সাজানো',
+        toast_dl: 'ডাউনলোড শুরু হয়েছে:',
+        toast_copied: 'ডাইরেক্ট ডাউনলোড লিংক কপি করা হয়েছে!',
+        toast_copy_fail: 'লিংক কপি করতে সমস্যা হয়েছে।',
+        toast_lang: 'ভাষা পরিবর্তন করে বাংলা করা হয়েছে',
+        toast_theme_dark: 'ডার্ক গ্লাসমরফিজম মোড চালু হয়েছে',
+        toast_theme_light: 'লাইট গ্রেডিয়েন্ট মোড চালু হয়েছে'
+      },
+      en: {
+        header_subtitle: 'Infinite Painter Brush Injector',
+        tab_overview: 'Overview',
+        tab_downloads: 'Download Hub',
+        tab_engine: 'Brush & Typography',
+        tab_guide: 'Injection Guide',
+        tab_notice: 'Disclaimer',
+        m_tab_overview: 'Home',
+        m_tab_downloads: 'Downloads',
+        m_tab_engine: 'Brushes',
+        m_tab_guide: 'Guide',
+        m_tab_notice: 'Notice',
+        hero_badge: 'Stable Release • ShimulGraphi Official Brush Injector',
+        hero_title_line2: 'Typography & Calligraphy Brush Injector',
+        hero_desc: 'A complete, curated brush archive and 1-tap Brush Injector solution for professional Bengali, Arabic, and English typography & calligraphy in Infinite Painter — deeply analyzed and stabilized by <strong>ShimulGraphi</strong>.',
+        hero_cta_download: 'Download Package Files',
+        hero_cta_test: 'Try Live Brush Pad',
+        eco_label: 'IPSG 3-IN-1 ECOSYSTEM',
+        eco_item1: 'Compatible Typography Edition App',
+        eco_item2: 'Curated Calligraphy & Art Brush Archive',
+        eco_item3: 'Automated 1-Tap Brush Injector Tool',
+        stat_settings: 'Customizable Brush Settings',
+        stat_inject: 'Fast 1-Tap Brush Injection',
+        stat_color: 'Deep Color & Layered PSD Export',
+        stat_typo: 'Typography & Calligraphy Ready',
+        why_1_title: 'Optimized for Calligraphy & Typography',
+        why_1_desc: 'Hand-picked nib angles, tapered calligraphy strokes, and smooth Lazy Guide compatibility crafted for expressive Bengali, Arabic, and Latin lettering.',
+        why_2_title: 'Deeply Analyzed & Stable Build',
+        why_2_desc: 'Every brush format has been inspected to prevent manual copy-paste errors or app crashes, maintaining seamless stability with the IPSG Injector.',
+        why_3_title: 'Complete Workflow in One Place',
+        why_3_desc: 'No more hunting individual .prbr or .przp files. Download the App, Brush Zip, and Injector tool to deploy the entire library in seconds.',
+        mini_warn_title: 'Important Source & Credit Notice',
+        mini_warn_desc: 'Brushes in this pack are compiled from various public & community sources, analyzed and organized by ShimulGraphi for designer convenience. Read full terms in Disclaimer.',
+        mini_warn_btn: 'Read Details →',
+        dl_badge: 'GitHub Direct Releases • Verified Links',
+        dl_title: 'Official Download Hub',
+        dl_subtitle: 'Download all 3 files below in order for a smooth and error-free brush injection setup.',
+        dl_tracker_title: 'Download Checklist',
+        dl_tracker_sub: 'Collect all 3 files',
+        dl_tracker_done: 'All 3 files downloaded!',
+        dl_step_1: 'Step 01 • Main App',
+        dl_step_2: 'Step 02 • Brush Pack',
+        dl_step_3: 'Step 03 • Injector Tool',
+        dl_card1_desc: '100% compatible Infinite Painter IPSG edition built to pair seamlessly with the Brush Injector. Stable for layers, calligraphy grids, and smooth strokes.',
+        dl_c1_f1: 'Full IPSG Injector Compatibility',
+        dl_c1_f2: 'Custom Fonts & Editable Text Tool',
+        dl_c1_f3: 'Lag-Free 64-Bit Color & Layer Engine',
+        dl_card2_desc: 'Curated archive of calligraphy nibs, Bengali typography brushes, Arabic Khatt pens, monoline markers, and artistic shading tools compiled from multiple sources.',
+        dl_c2_f1: 'Calligraphy, Flat Nib & Brush Pen Sets',
+        dl_c2_f2: 'Direct Load via Injector — No Manual Unzip',
+        dl_c2_f3: 'Cleanly Organized Category Folders',
+        dl_card3_desc: 'Smart Brush Injector utility built by ShimulGraphi. Simply select the downloaded brush zip archive and inject all packs into Infinite Painter in one tap.',
+        dl_c3_f1: '100% Root-Free & Safe Injection Flow',
+        dl_c3_f2: 'Auto-Directory Detection & Batch Import',
+        dl_c3_f3: 'Lightweight, Fast & Clean Interface',
+        btn_download_app: 'Download App APK',
+        btn_download_zip: 'Download Brush ZIP',
+        btn_download_injector: 'Download Injector APK',
+        btn_copy_link: 'Copy Direct Link',
+        dl_next_hint: 'Finished downloading all three files? Follow our clear step-by-step injection guide next.',
+        dl_goto_guide: 'Open Injection Guide →',
+        eng_badge: 'Infinite Painter Deep Analysis',
+        eng_title: 'Inside the Typography & Brush Engine',
+        eng_subtitle: 'Discover why Infinite Painter leads mobile typography & calligraphy—from its proprietary brush engine and stroke stabilization to pro layer tools.',
+        canvas_title: 'Interactive Calligraphy Nib Preview',
+        canvas_sub: 'Draw with your finger or mouse below to test flat-nib angle, monoline smoothness, and tapered pressure dynamics.',
+        brush_flat: 'Flat Nib (40°)',
+        brush_mono: 'Monoline',
+        brush_taper: 'Soft Taper',
+        canvas_hint: 'Draw Here to Test Strokes',
+        canvas_ink: 'Ink:',
+        canvas_size: 'Size',
+        canvas_clear: 'Clear',
+        eng_f1_title: 'Proprietary Brush Engine (.PRBR & .PRZP)',
+        eng_f1_desc: 'Infinite Painter powers its strokes via native .prbr (single brush) and .przp (brush set) files with 100+ adjustable dynamics including Head Bitmap, Grain Texture, Tilt Angle, and Flow.',
+        eng_f2_title: 'Lazy Guide & Curve Stabilization',
+        eng_f2_desc: 'Eliminates finger jitter on mobile touchscreens using Lazy Guide smoothing and Smart Shape detection—giving hand-drawn Bangla, Arabic, and Latin curves crisp vector-like precision.',
+        eng_f3_title: 'Editable Text Layers & Custom Fonts',
+        eng_f3_desc: 'Import custom TTF/OTF fonts with fully editable text layers, snapping guides, letter spacing, RTL language support, and balanced justification for poster & book-cover typography.',
+        eng_f4_title: 'Calligraphy Grids, Masks & PSD Export',
+        eng_f4_desc: 'Combine isometric & baseline guides, 30 blend modes, clipping masks for gold foil textures, and direct layered PSD or transparent PNG export for print-ready output.',
+        eng_cats_title: 'Brush Categories Included in the Pack',
+        cat_1: 'Bengali Typography Nibs',
+        cat_2: 'Arabic Calligraphy (Thuluth / Naskh)',
+        cat_3: 'Monoline & Modern Lettering',
+        cat_4: 'Split Nib & Floral Strokes',
+        cat_5: 'Soft Taper & Ink Brushes',
+        cat_6: 'Chalk, Texture & Shading Sets',
+        guide_badge: 'Step-by-Step Setup Workflow',
+        guide_title: 'How to Inject Brushes?',
+        guide_subtitle: 'Follow these 5 simple steps to install and inject the full ShimulGraphi brush collection cleanly.',
+        step1_title: 'Download All Three Files',
+        step1_desc: 'From the Download Hub, save Infinite.Painter.-.IPSG.apk, Infinite-Painter-Brush-SG.zip, and IPSG.Brush.Injector.apk into your phone’s Downloads folder.',
+        step2_title: 'Install & Open Infinite Painter (IPSG) Once',
+        step2_desc: 'Back up any older projects if needed, install the IPSG Infinite Painter app, open it once to grant storage permission so its internal brush folder initializes, then close it.',
+        step3_title: 'Install & Launch IPSG Brush Injector',
+        step3_desc: 'Install IPSG.Brush.Injector.apk, open the app, and allow the required file/storage access permission when prompted.',
+        step4_title: 'Select Brush ZIP & Tap Inject',
+        step4_desc: 'Do not extract the archive manually! Inside the injector, pick Infinite-Painter-Brush-SG.zip and tap Inject. Wait a few seconds until the completion message appears.',
+        step5_title: 'Launch Infinite Painter & Start Creating!',
+        step5_desc: 'Re-open Infinite Painter and open your Brush panel — all curated typography and calligraphy packs will appear neatly organized in folders.',
+        faq_heading: 'Frequently Asked Questions',
+        faq1_q: 'Do I need to unzip the Brush ZIP file first?',
+        faq1_a: 'No! Keep Infinite-Painter-Brush-SG.zip intact. Simply select the ZIP file directly inside IPSG Brush Injector for automatic extraction and placement.',
+        faq2_q: 'What if the injected brushes do not appear immediately?',
+        faq2_a: 'Force-close Infinite Painter (clear it from recent apps) and relaunch it. Also verify that you installed the compatible IPSG edition APK from our Download Hub.',
+        faq3_q: 'Are Photoshop (.ABR) or Procreate brushes supported?',
+        faq3_a: 'Infinite Painter uses its own .PRBR and .PRZP brush architecture. That is why the ShimulGraphi archive strictly contains verified, Infinite Painter-compatible brushes.',
+        notice_badge: 'Important Notice & Disclaimer',
+        notice_title: 'Warning & Brush Source Disclaimer',
+        notice_main_text: 'The brushes included in this package were collected and unified from <strong>various online and community sources</strong> for the convenience of mobile designers. Full credit and ownership belong to their respective original creators. <strong>ShimulGraphi</strong> carefully analyzed, tested, and packaged them into a stable, easy-to-inject collection.',
+        pol1_title: 'Copyright & Original Creator Credit',
+        pol1_desc: 'All intellectual property rights for individual brushes or textures remain strictly with their original authors. If any creator requests removal of an asset, it will be taken down promptly.',
+        pol2_title: 'Commercial Usage Caution',
+        pol2_desc: 'This compilation is designed for learning, creative practice, and personal artwork. Before using third-party textured brushes in commercial client work, verify individual asset licensing.',
+        pol3_title: 'Trademark Disclaimer',
+        pol3_desc: 'Infinite Painter™ is a registered trademark of Infinite Studio LLC. ShimulGraphi is an independent community initiative and is not officially affiliated with Infinite Studio LLC.',
+        pol4_title: 'Backup & Safe Downloads',
+        pol4_desc: 'Always back up your existing artwork (.pntr or .psd projects) before injecting new packs, and only download files from the verified GitHub Release links listed here.',
+        brand_bio: 'Dedicated to empowering the Bengali typography, calligraphy, and mobile graphic design community with thoughtful tools and resources.',
+        brand_cta: 'Back to Download Hub',
+        footer_rights: 'Infinite Painter Brush Injector Hub',
+        footer_note: 'Brushes compiled from various sources & stabilized for smooth use',
+        toast_dl: 'Starting download:',
+        toast_copied: 'Direct download link copied to clipboard!',
+        toast_copy_fail: 'Could not copy link automatically.',
+        toast_lang: 'Language switched to English',
+        toast_theme_dark: 'Dark Glassmorphism mode enabled',
+        toast_theme_light: 'Light Gradient mode enabled'
+      }
+    };
+
+    /* ============================================================
+       2. GLOBAL APP STATE
+       ============================================================ */
+    let currentLang = 'bn';
+    let currentTab = 'overview';
+    const downloadedSet = new Set();
+
+    /* ============================================================
+       3. TOAST NOTIFICATION SYSTEM (NO alert() EVER)
+       ============================================================ */
+    function showToast(message, type = 'info') {
+      try {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+
+        const toast = document.createElement('div');
+        const colorClasses = {
+          success: 'border-emerald-400/60 bg-white/90 dark:bg-slate-900/90 text-emerald-800 dark:text-emerald-200',
+          info: 'border-indigo-400/60 bg-white/90 dark:bg-slate-900/90 text-slate-800 dark:text-slate-100',
+          warn: 'border-amber-400/60 bg-white/90 dark:bg-slate-900/90 text-amber-800 dark:text-amber-200'
+        };
+
+        toast.className = `pointer-events-auto rounded-2xl border backdrop-blur-xl shadow-lg px-4 py-3 text-xs sm:text-sm font-semibold flex items-center gap-2.5 animate-fade-slide ${colorClasses[type] || colorClasses.info}`;
+
+        const iconSvg = type === 'success'
+          ? '<svg class="w-4 h-4 text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
+          : '<svg class="w-4 h-4 text-indigo-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>';
+
+        toast.innerHTML = `${iconSvg}<span class="leading-snug">${message}</span>`;
+        container.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(-8px)';
+          setTimeout(() => toast.remove(), 320);
+        }, 2800);
+      } catch (err) {
+        console.error('Toast error:', err);
+      }
+    }
+
+    /* ============================================================
+       4. TAB NAVIGATION ENGINE (DESKTOP + MOBILE SYNC)
+       ============================================================ */
+    function switchTab(tabId) {
+      try {
+        currentTab = tabId;
+
+        // Toggle Tab Panels with fresh entrance animation
+        document.querySelectorAll('.tab-panel').forEach((panel) => {
+          if (panel.id === `panel-${tabId}`) {
+            panel.classList.remove('hidden');
+            panel.classList.remove('animate-fade-slide');
+            void panel.offsetWidth; // Reflow to retrigger CSS animation
+            panel.classList.add('animate-fade-slide');
+          } else {
+            panel.classList.add('hidden');
+          }
+        });
+
+        // Update Desktop Tab Bar Styles
+        document.querySelectorAll('[data-tab-btn]').forEach((btn) => {
+          const isActive = btn.getAttribute('data-tab-btn') === tabId;
+          btn.className = isActive
+            ? 'tab-btn flex-1 py-2.5 px-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-all duration-300 bg-gradient-to-r from-indigo-600 via-violet-600 to-teal-500 text-white shadow-md shadow-indigo-500/25'
+            : 'tab-btn flex-1 py-2.5 px-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-all duration-300 text-slate-600 dark:text-slate-300 hover:bg-white/75 dark:hover:bg-slate-800/75 hover:text-indigo-700 dark:hover:text-indigo-300';
+        });
+
+        // Update Mobile Bottom Navigation Styles
+        document.querySelectorAll('[data-mobile-tab]').forEach((btn) => {
+          const isActive = btn.getAttribute('data-mobile-tab') === tabId;
+          btn.className = isActive
+            ? 'mobile-tab-btn py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition-all bg-gradient-to-br from-indigo-600 to-teal-500 text-white shadow-md shadow-indigo-500/25 scale-[1.02]'
+            : 'mobile-tab-btn py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300';
+        });
+
+        // Resize Interactive Canvas cleanly when Engine tab becomes visible
+        if (tabId === 'engine') {
+          setTimeout(resizeCanvas, 60);
+        }
+
+        // Smooth scroll to top on tab switch for clear mobile viewing
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        console.error('Tab switch error:', err);
+      }
+    }
+
+    /* ============================================================
+       5. LANGUAGE TOGGLE (BANGLA <-> ENGLISH)
+       ============================================================ */
+    function applyLanguage(lang) {
+      try {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        const dict = TRANSLATIONS[lang] || TRANSLATIONS.bn;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) {
+            el.innerHTML = dict[key];
+          }
+        });
+
+        // Update toggle button label to show target switch language
+        const langLabel = document.getElementById('lang-label');
+        if (langLabel) {
+          langLabel.textContent = lang === 'bn' ? 'EN' : 'বাংলা';
+        }
+
+        // Refresh download tracker text if completed
+        updateDownloadTrackerUI();
+
+        try {
+          localStorage.setItem('ipsg_lang', lang);
+        } catch (e) {}
+      } catch (err) {
+        console.error('Language apply error:', err);
+      }
+    }
+
+    function toggleLanguage() {
+      const nextLang = currentLang === 'bn' ? 'en' : 'bn';
+      applyLanguage(nextLang);
+      showToast(TRANSLATIONS[nextLang].toast_lang, 'info');
+    }
+
+    /* ============================================================
+       6. LIGHT / DARK THEME TOGGLE (LIGHT GRADIENT DEFAULT)
+       ============================================================ */
+    function applyTheme(theme) {
+      try {
+        const htmlEl = document.documentElement;
+        if (theme === 'dark') {
+          htmlEl.classList.add('dark');
+        } else {
+          htmlEl.classList.remove('dark');
+        }
+        try {
+          localStorage.setItem('ipsg_theme', theme);
+        } catch (e) {}
+      } catch (err) {
+        console.error('Theme apply error:', err);
+      }
+    }
+
+    function toggleTheme() {
+      const isDarkNow = document.documentElement.classList.contains('dark');
+      const nextTheme = isDarkNow ? 'light' : 'dark';
+      applyTheme(nextTheme);
+      const dict = TRANSLATIONS[currentLang];
+      showToast(nextTheme === 'dark' ? dict.toast_theme_dark : dict.toast_theme_light, 'info');
+    }
+
+    /* ============================================================
+       7. DOWNLOAD TRACKER & CLIPBOARD COPY (execCommand('copy'))
+       ============================================================ */
+    function trackDownload(key, label) {
+      downloadedSet.add(key);
+      updateDownloadTrackerUI();
+      const dict = TRANSLATIONS[currentLang];
+      showToast(`${dict.toast_dl} ${label}`, 'success');
+    }
+
+    function updateDownloadTrackerUI() {
+      const badge = document.getElementById('dl-counter-badge');
+      const status = document.getElementById('dl-tracker-status');
+      const count = downloadedSet.size;
+      if (badge) badge.textContent = `${count}/3`;
+      if (status) {
+        const dict = TRANSLATIONS[currentLang];
+        status.textContent = count >= 3 ? dict.dl_tracker_done : dict.dl_tracker_sub;
+      }
+    }
+
+    function copyDownloadLink(url) {
+      const dict = TRANSLATIONS[currentLang];
+      try {
+        // Reliable iframe-safe clipboard copy using document.execCommand('copy')
+        const tempInput = document.createElement('textarea');
+        tempInput.value = url;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.top = '-9999px';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        tempInput.setSelectionRange(0, tempInput.value.length);
+        const copied = document.execCommand('copy');
+        document.body.removeChild(tempInput);
+
+        if (copied) {
+          showToast(dict.toast_copied, 'success');
+        } else {
+          showToast(dict.toast_copy_fail, 'warn');
+        }
+      } catch (err) {
+        console.error('Copy error:', err);
+        showToast(dict.toast_copy_fail, 'warn');
+      }
+    }
+
+    /* ============================================================
+       8. INTERACTIVE FAQ ACCORDION
+       ============================================================ */
+    function toggleFaq(buttonEl) {
+      try {
+        const body = buttonEl.nextElementSibling;
+        const chevron = buttonEl.querySelector('.faq-chevron');
+        if (!body) return;
+
+        const isHidden = body.classList.contains('hidden');
+        body.classList.toggle('hidden');
+        if (chevron) {
+          chevron.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+      } catch (err) {
+        console.error('FAQ toggle error:', err);
+      }
+    }
+
+    /* ============================================================
+       9. INTERACTIVE CALLIGRAPHY BRUSH TESTER CANVAS
+          Supports Touch + Mouse, Responsive DPR, Flat Nib / Monoline / Taper
+       ============================================================ */
+    const canvasState = {
+      canvas: null,
+      ctx: null,
+      isDrawing: false,
+      preset: 'calligraphy', // 'calligraphy' | 'monoline' | 'taper'
+      color: '#4f46e5',
+      size: 14,
+      lastX: 0,
+      lastY: 0,
+      lastTime: 0,
+      hasDrawn: false
+    };
+
+    function initCanvas() {
+      try {
+        const canvas = document.getElementById('calligraphy-canvas');
+        if (!canvas) return;
+        canvasState.canvas = canvas;
+        canvasState.ctx = canvas.getContext('2d');
+
+        // Brush Size Slider Listener
+        const sizeSlider = document.getElementById('brush-size-slider');
+        if (sizeSlider) {
+          sizeSlider.addEventListener('input', (e) => {
+            canvasState.size = Number(e.target.value) || 14;
+          });
+        }
+
+        // Mouse Events
+        canvas.addEventListener('mousedown', (e) => {
+          const pt = getPointerPos(e);
+          startStroke(pt.x, pt.y);
+        });
+        window.addEventListener('mousemove', (e) => {
+          if (!canvasState.isDrawing) return;
+          const pt = getPointerPos(e);
+          continueStroke(pt.x, pt.y);
+        });
+        window.addEventListener('mouseup', endStroke);
+
+        // Touch Events (Passive false to prevent scrolling while drawing)
+        canvas.addEventListener('touchstart', (e) => {
+          if (e.touches.length > 0) {
+            e.preventDefault();
+            const pt = getPointerPos(e.touches[0]);
+            startStroke(pt.x, pt.y);
+          }
+        }, { passive: false });
+
+        canvas.addEventListener('touchmove', (e) => {
+          if (!canvasState.isDrawing || e.touches.length === 0) return;
+          e.preventDefault();
+          const pt = getPointerPos(e.touches[0]);
+          continueStroke(pt.x, pt.y);
+        }, { passive: false });
+
+        canvas.addEventListener('touchend', endStroke);
+        canvas.addEventListener('touchcancel', endStroke);
+
+        // Resize Observer / Window Resize
+        window.addEventListener('resize', () => {
+          if (currentTab === 'engine') resizeCanvas();
+        });
+
+        setBrushPreset('calligraphy');
+        resizeCanvas();
+      } catch (err) {
+        console.error('Canvas init error:', err);
+      }
+    }
+
+    function resizeCanvas() {
+      try {
+        const wrapper = document.getElementById('canvas-wrapper');
+        const canvas = canvasState.canvas;
+        const ctx = canvasState.ctx;
+        if (!wrapper || !canvas || !ctx) return;
+
+        const rect = wrapper.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        // Preserve existing drawing on resize if present
+        let snapshot = null;
+        if (canvasState.hasDrawn && canvas.width > 0 && canvas.height > 0) {
+          snapshot = document.createElement('canvas');
+          snapshot.width = canvas.width;
+          snapshot.height = canvas.height;
+          snapshot.getContext('2d').drawImage(canvas, 0, 0);
+        }
+
+        canvas.width = Math.floor(rect.width * dpr);
+        canvas.height = Math.floor(rect.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        if (snapshot) {
+          ctx.drawImage(snapshot, 0, 0, rect.width, rect.height);
+        }
+      } catch (err) {
+        console.error('Canvas resize error:', err);
+      }
+    }
+
+    function getPointerPos(evt) {
+      const rect = canvasState.canvas.getBoundingClientRect();
+      return {
+        x: evt.clientX - rect.left,
+        y: evt.clientY - rect.top
+      };
+    }
+
+    function startStroke(x, y) {
+      canvasState.isDrawing = true;
+      canvasState.lastX = x;
+      canvasState.lastY = y;
+      canvasState.lastTime = Date.now();
+
+      if (!canvasState.hasDrawn) {
+        canvasState.hasDrawn = true;
+        const hint = document.getElementById('canvas-hint');
+        if (hint) hint.classList.add('hidden');
+      }
+
+      // Draw initial dot/nib impression
+      stampNib(x, y, x + 0.1, y + 0.1, 1);
+    }
+
+    function continueStroke(x, y) {
+      if (!canvasState.isDrawing) return;
+
+      const dx = x - canvasState.lastX;
+      const dy = y - canvasState.lastY;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 0.8) return;
+
+      // Subtle smoothing interpolation (emulating Lazy Guide stabilization)
+      const smoothX = canvasState.lastX + dx * 0.72;
+      const smoothY = canvasState.lastY + dy * 0.72;
+
+      const now = Date.now();
+      const dt = Math.max(now - canvasState.lastTime, 1);
+      const velocity = dist / dt; // px per ms
+
+      stampNib(canvasState.lastX, canvasState.lastY, smoothX, smoothY, velocity);
+
+      canvasState.lastX = smoothX;
+      canvasState.lastY = smoothY;
+      canvasState.lastTime = now;
+    }
+
+    function endStroke() {
+      canvasState.isDrawing = false;
+    }
+
+    function stampNib(x1, y1, x2, y2, velocity) {
+      const ctx = canvasState.ctx;
+      if (!ctx) return;
+
+      ctx.fillStyle = canvasState.color;
+      ctx.strokeStyle = canvasState.color;
+
+      if (canvasState.preset === 'calligraphy') {
+        // 40-degree angled flat calligraphy nib (classic Bangla/Arabic Khatt feel)
+        const angleRad = (-40 * Math.PI) / 180;
+        const halfNib = canvasState.size * 0.72;
+        const nx = Math.cos(angleRad) * halfNib;
+        const ny = Math.sin(angleRad) * halfNib;
+
+        const steps = Math.max(Math.ceil(Math.hypot(x2 - x1, y2 - y1) / 1.4), 1);
+        ctx.lineWidth = Math.max(2.2, canvasState.size * 0.19);
+        ctx.lineCap = 'round';
+
+        for (let i = 0; i <= steps; i++) {
+          const t = i / steps;
+          const cx = x1 + (x2 - x1) * t;
+          const cy = y1 + (y2 - y1) * t;
+          ctx.beginPath();
+          ctx.moveTo(cx - nx, cy - ny);
+          ctx.lineTo(cx + nx, cy + ny);
+          ctx.stroke();
+        }
+      } else if (canvasState.preset === 'monoline') {
+        // Uniform crisp monoline lettering stroke
+        ctx.lineWidth = canvasState.size * 0.65;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+      } else {
+        // Soft Taper dynamic brush (thinner on fast strokes, thicker on slow)
+        const speedFactor = Math.max(0.32, Math.min(1.25, 1.15 - velocity * 0.35));
+        ctx.lineWidth = canvasState.size * 0.9 * speedFactor;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+      }
+    }
+
+    function setBrushPreset(presetName) {
+      canvasState.preset = presetName;
+      document.querySelectorAll('[data-brush-btn]').forEach((btn) => {
+        const active = btn.getAttribute('data-brush-btn') === presetName;
+        btn.className = active
+          ? 'brush-preset-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all bg-indigo-600 text-white shadow-sm'
+          : 'brush-preset-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-slate-700';
+      });
+    }
+
+    function setBrushColor(hex) {
+      canvasState.color = hex;
+      document.querySelectorAll('.color-swatch').forEach((btn) => {
+        const isSelected = btn.getAttribute('data-color') === hex;
+        btn.classList.toggle('ring-2', isSelected);
+        btn.classList.toggle('ring-offset-2', isSelected);
+        btn.classList.toggle('ring-indigo-500', isSelected);
+        btn.classList.toggle('dark:ring-offset-slate-900', isSelected);
+      });
+    }
+
+    function clearCanvas() {
+      const canvas = canvasState.canvas;
+      const ctx = canvasState.ctx;
+      if (!canvas || !ctx) return;
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.restore();
+      canvasState.hasDrawn = false;
+      const hint = document.getElementById('canvas-hint');
+      if (hint) hint.classList.remove('hidden');
+    }
+
+    /* ============================================================
+       10. BOOTSTRAP ON WINDOW LOAD
+       ============================================================ */
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        // Default Light Gradient Theme unless user explicitly saved 'dark'
+        let savedTheme = 'light';
+        let savedLang = 'bn';
+        try {
+          savedTheme = localStorage.getItem('ipsg_theme') || 'light';
+          savedLang = localStorage.getItem('ipsg_lang') || 'bn';
+        } catch (e) {}
+
+        applyTheme(savedTheme);
+        applyLanguage(savedLang);
+        switchTab('overview');
+        initCanvas();
+      } catch (err) {
+        console.error('Initialization error:', err);
+      }
+    });
+  </script>
+</body>
+</html>
